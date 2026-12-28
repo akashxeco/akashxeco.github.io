@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+*.local
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Private / editable CAD engineering sources (never publish)
+*.FCStd
+*.FCBak
+*.step
+*.stp
+*.FCMacro
+cad_private/
+FreeCAD_Views/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

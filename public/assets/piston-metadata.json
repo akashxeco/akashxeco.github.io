@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "brand": "ALIEN X",
+    "creator": "Akash Gupta",
+    "copyright": "Copyright © 2026 Akash Gupta. All Rights Reserved.",
+    "name": "Project 01 — High-Performance Automotive Piston",
+    "viewer_title": "Interactive Automotive Engineering Viewer",
+    "component_id": "P01-86F-2618",
+    "revision": "Rev A",
+    "stage": "Preliminary Concept CAD",
+    "cad_system": "FreeCAD 26.3.0",
+    "geometry_kernel": "OpenCASCADE 8.0.2",
+    "units": "mm",
+    "updated_date": "2026-12-28",
+    "public_cad_download_enabled": false,
+    "notes": "Native FCStd and STEP engineering exchange files are withheld from public deployment by default."
+  },
+  "asset": {
+    "mesh_file": "assets/piston.stl",
+    "mesh_format": "Binary STL (mm, Z-up CAD source)",
+    "file_size_bytes": 1970784,
+    "triangle_count": 39414,
+    "vertex_count": 19693,
+    "linear_deflection_mm": 0.03,
+    "angular_deflection_rad": 0.1,
+    "single_solid_mesh": true,
+    "mesh_watertight": true,
+    "mesh_non_manifolds": false,
+    "mesh_self_intersections": false,
+    "mesh_volume_mm3": 151516.8,
+    "mesh_bbox_mm": {
+      "x": [
+        -43.0,
+        43.0
+      ],
+      "y": [
+        -42.987,
+        42.987
+      ],
+      "z": [
+        -0.0,
+        65.0
+      ],
+      "size_xyz": [
+        86.0,
+        85.973,
+        65.0
+      ]
+    }
+  },
+  "measured_properties": {
+    "verification_source": "Direct OpenCASCADE B-Rep measurement on single Tip solid",
+    "piston_diameter_mm": 86.0,
+    "overall_height_mm": 65.0,
+    "wrist_pin_diameter_mm": 22.0,
+    "compression_height_mm": 36.0,
+    "pin_center_z_mm": 29.0,
+    "crown_min_thickness_mm": 8.0,
+    "crown_bowl_diameter_mm": 60.0,
+    "crown_bowl_depth_mm": 2.0,
+    "skirt_wall_thickness_mm": 3.8,
+    "belt_inner_radius_mm": 34.5,
+    "boss_rod_bay_width_mm": 25.0,
+    "ring_groove_count": 3,
+    "ring_grooves_mm": [
+      {
+        "id": "G1",
+        "name": "Top Compression Groove",
+        "width_mm": 1.2,
+        "depth_mm": 3.6,
+        "z_min_mm": 57.3,
+        "z_max_mm": 58.5,
+        "root_radius_mm": 39.4
+      },
+      {
+        "id": "G2",
+        "name": "Second Scraper Groove",
+        "width_mm": 1.5,
+        "depth_mm": 3.7,
+        "z_min_mm": 52.3,
+        "z_max_mm": 53.8,
+        "root_radius_mm": 39.3
+      },
+      {
+        "id": "G3",
+        "name": "Oil Control Groove",
+        "width_mm": 2.8,
+        "depth_mm": 3.9,
+        "z_min_mm": 46.5,
+        "z_max_mm": 49.3,
+        "root_radius_mm": 39.1
+      }
+    ],
+    "oil_drain_holes": {
+      "count": 6,
+      "diameter_mm": 2.0,
+      "z_center_mm": 47.9,
+      "angles_deg": [
+        65,
+        90,
+        115,
+        245,
+        270,
+        295
+      ]
+    },
+    "underside_ribs": {
+      "bridge_count": 2,
+      "thrust_gusset_count": 4,
+      "thickness_mm": 4.0,
+      "height_mm": 5.5,
+      "z_min_mm": 49.5,
+      "z_max_mm": 55.0
+    },
+    "volume_mm3": 151578.55,
+    "volume_cm3": 151.58,
+    "surface_area_mm2": 53837.56,
+    "surface_area_cm2": 538.38,
+    "bounding_box_mm": {
+      "x_min": -43.0,
+      "x_max": 43.0,
+      "y_min": -45.077,
+      "y_max": 45.077,
+      "z_min": -0.0,
+      "z_max": 65.0,
+      "size_xyz": [
+        86.0,
+        90.154,
+        65.0
+      ]
+    },
+    "center_of_mass_mm": [
+      0.0,
+      -0.0,
+      42.604
+    ],
+    "topology": {
+      "solids": 1,
+      "shells": 1,
+      "faces": 86,
+      "wires": 111,
+      "edges": 216,
+      "vertices": 141
+    }
+  },
+  "validation": {
+    "brep_valid": true,
+    "watertight_closed": true,
+    "single_solid": true,
+    "pin_bore_clear": true,
+    "all_ring_grooves_clear": true,
+    "all_oil_drains_open": true,
+    "stl_watertight": true,
+    "stl_non_manifolds": false,
+    "feature_count": 20,
+    "features": [
+      {
+        "name": "Rev_PistonBlank",
+        "type": "Revolution"
+      },
+      {
+        "name": "Fillet_CrownRoofInner",
+        "type": "Fillet"
+      },
+      {
+        "name": "Fillet_SkirtBeltTaper",
+        "type": "Fillet"
+      },
+      {
+        "name": "Groove_CombustionBowl",
+        "type": "Groove"
+      },
+      {
+        "name": "Fillet_CombustionBowlFloor",
+        "type": "Fillet"
+      },
+      {
+        "name": "Fillet_CombustionBowlRim",
+        "type": "Fillet"
+      },
+      {
+        "name": "Pad_PinBossRight",
+        "type": "Pad"
+      },
+      {
+        "name": "Pad_PinBossLeft",
+        "type": "Pad"
+      },
+      {
+        "name": "Groove_RingPack",
+        "type": "Groove"
+      },
+      {
+        "name": "Pad_CrownBridgeRibs",
+        "type": "Pad"
+      },
+      {
+        "name": "Pad_CrownThrustRibs",
+        "type": "Pad"
+      },
+      {
+        "name": "Pocket_PinSideReliefRight",
+        "type": "Pocket"
+      },
+      {
+        "name": "Pocket_PinSideReliefLeft",
+        "type": "Pocket"
+      },
+      {
+        "name": "Pocket_WristPinBore",
+        "type": "Pocket"
+      },
+      {
+        "name": "Pocket_OilDrain_90_270",
+        "type": "Pocket"
+      },
+      {
+        "name": "Pocket_OilDrain_65_245",
+        "type": "Pocket"
+      },
+      {
+        "name": "Pocket_OilDrain_115_295",
+        "type": "Pocket"
+      },
+      {
+        "name": "Chamfer_CrownAndSkirtOuter",
+        "type": "Chamfer"
+      },
+      {
+        "name": "Chamfer_WristPinBore",
+        "type": "Chamfer"
+      },
+      {
+        "name": "Chamfer_SkirtInnerBottom",
+        "type": "Chamfer"
+      }
+    ]
+  },
+  "design_assumptions": {
+    "material_alloy": "Forged 2618 Aluminum Alloy (conceptual)",
+    "assumed_density_g_cm3": 2.76,
+    "estimated_mass_g": 418.36,
+    "unresolved_items": [
+      "Cold piston-to-bore clearance, skirt ovality, and thermal barreling profile are not applied (nominal 86.00 mm OD modeled).",
+      "Wrist-pin circlip / spiral-lock grooves, oil-feed galleries, and wrist-pin offset are not yet specified.",
+      "Ring-pack axial side clearances, radial back clearances, and valve pocket cutouts depend on final combustion/cam spec.",
+      "Structural peak-cylinder-pressure FEA, thermal CFD/FEA, and full connecting-rod sweep validation remain pending."
+    ]
+  },
+  "feature_zones": [
+    {
+      "id": "crown",
+      "title": "Crown & Combustion Bowl",
+      "subtitle": "Z = 55.0 \u2013 65.0 mm \u00b7 8.0 mm min roof",
+      "summary": "Flat squish outer deck transitioning into a concentric \u00d8 60.0 \u00d7 2.0 mm shallow combustion bowl with R 5.0 mm floor and R 1.5 mm rim fillets.",
+      "metrics": [
+        "Bowl \u00d8 60.0 mm \u00d7 2.0 mm deep",
+        "Min thickness 8.0 mm (10.0 mm squish)",
+        "Top edge 1.0 \u00d7 45\u00b0 chamfer"
+      ],
+      "cad_box": {
+        "x": [
+          -43.2,
+          43.2
+        ],
+        "y": [
+          -43.2,
+          43.2
+        ],
+        "z": [
+          55.0,
+          65.3
+        ]
+      },
+      "camera": {
+        "pos": [
+          95,
+          118,
+          92
+        ],
+        "target": [
+          0,
+          56,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rings",
+      "title": "Three Precision Ring Grooves",
+      "subtitle": "Z = 46.5 \u2013 58.5 mm \u00b7 360\u00b0 uninterrupted",
+      "summary": "Cut after pin-boss pads to guarantee zero boss intrusion. Includes 6 radial \u00d8 2.0 mm oil-control drain holes centered in groove G3.",
+      "metrics": [
+        "G1: 1.2 W \u00d7 3.6 D mm (compression)",
+        "G2: 1.5 W \u00d7 3.7 D mm (scraper)",
+        "G3: 2.8 W \u00d7 3.9 D mm (oil) + 6 drains"
+      ],
+      "cad_box": {
+        "x": [
+          -43.5,
+          43.5
+        ],
+        "y": [
+          -43.5,
+          43.5
+        ],
+        "z": [
+          46.2,
+          58.8
+        ]
+      },
+      "camera": {
+        "pos": [
+          0,
+          52,
+          138
+        ],
+        "target": [
+          0,
+          50,
+          0
+        ]
+      }
+    },
+    {
+      "id": "skirt",
+      "title": "Cylindrical Piston Skirt",
+      "subtitle": "Z = 0.0 \u2013 46.5 mm \u00b7 3.8 mm wall",
+      "summary": "Nominal \u00d8 86.00 mm full cylindrical skirt guiding side thrust loads, tapering internally into a stiffer R 34.5 mm ring-belt backing wall.",
+      "metrics": [
+        "Wall thickness 3.80 mm",
+        "1.0 mm outer / 0.5 mm inner bottom chamfers",
+        "R 1.5 mm skirt-to-belt taper fillets"
+      ],
+      "cad_box": {
+        "x": [
+          -43.3,
+          43.3
+        ],
+        "y": [
+          -43.3,
+          43.3
+        ],
+        "z": [
+          0.0,
+          46.2
+        ]
+      },
+      "camera": {
+        "pos": [
+          108,
+          28,
+          108
+        ],
+        "target": [
+          0,
+          26,
+          0
+        ]
+      }
+    },
+    {
+      "id": "pin_bore",
+      "title": "Wrist-Pin Bore & Bosses",
+      "subtitle": "\u00d8 22.00 mm \u00b7 X-axis at Z = 29.0 mm",
+      "summary": "Symmetric through-all gudgeon-pin bore with 0.8 mm lead-in chamfers, carried by twin tapered forged bosses and \u00d8 29 mm machined side flats.",
+      "metrics": [
+        "Pin bore \u00d8 22.00 mm (CH 36.00 mm)",
+        "25.0 mm inner rod clearance bay",
+        "Side relief flats at |X| = 38.2 mm"
+      ],
+      "cad_box": {
+        "x": [
+          -40.0,
+          40.0
+        ],
+        "y": [
+          -17.5,
+          17.5
+        ],
+        "z": [
+          12.0,
+          46.5
+        ]
+      },
+      "camera": {
+        "pos": [
+          132,
+          34,
+          42
+        ],
+        "target": [
+          0,
+          29,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ribs",
+      "title": "Underside Structural Reinforcement",
+      "subtitle": "Z = 49.5 \u2013 55.0 mm \u00b7 Forged H-rib web",
+      "summary": "Two X-axis bridge ribs tie both pin bosses beneath the combustion bowl while four Y-axis thrust gussets brace the ring-belt backing wall.",
+      "metrics": [
+        "2 bridge ribs + 4 thrust gussets",
+        "4.0 mm thick \u00d7 5.5 mm tall",
+        "R 2.5 mm crown-roof stress-relief fillet"
+      ],
+      "cad_box": {
+        "x": [
+          -34.5,
+          34.5
+        ],
+        "y": [
+          -31.0,
+          31.0
+        ],
+        "z": [
+          49.0,
+          55.2
+        ]
+      },
+      "camera": {
+        "pos": [
+          82,
+          -88,
+          86
+        ],
+        "target": [
+          0,
+          36,
+          0
+        ]
+      }
+    }
+  ],
+  "revision_history": [
+    {
+      "revision": "Rev A",
+      "date": "2026-12-28",
+      "author": "Mechanical CAD Engineering",
+      "summary": "Initial parametric FreeCAD PartDesign piston (20 features, Expressions-linked Spreadsheet, single watertight solid). Corrected ring-pack cut order so all 3 grooves are 360\u00b0 uninterrupted."
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="ALIEN X — Interactive 3D engineering presentation for a 86 mm high-performance forged aluminum piston modeled in FreeCAD / OpenCASCADE. Created and developed by Akash Gupta."
+    />
+    <meta name="author" content="Akash Gupta" />
+    <meta name="copyright" content="Copyright © 2026 Akash Gupta. All Rights Reserved." />
+    <meta property="og:site_name" content="ALIEN X" />
+    <meta property="og:title" content="ALIEN X — High-Performance Automotive Piston" />
+    <meta property="og:description" content="Interactive 3D automotive piston presentation. Created and developed by Akash Gupta." />
+    <meta name="theme-color" content="#000000" />
+    <title>ALIEN X — High-Performance Automotive Piston</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Apple-style Slim Pure-Black Global Nav (44px) -->
+      <header class="global-nav" aria-label="Primary navigation">
+        <div class="global-nav-inner">
+          <div class="global-brand">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M5.5 9.5h13M5.5 14.5h13" />
+              <circle cx="12" cy="12" r="2.8" />
+            </svg>
+            <span class="brand-wordmark">ALIEN X</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="component-code" id="hdr-comp-id">P01-86F-2618</span>
+          </div>
+
+          <nav class="global-nav-links" aria-label="Inspector sections">
+            <button type="button" class="gnav-link active" data-tab-link="overview">Overview</button>
+            <button type="button" class="gnav-link" data-tab-link="features">Features</button>
+            <button type="button" class="gnav-link" data-tab-link="section">Section</button>
+            <button type="button" class="gnav-link" data-tab-link="project">Review</button>
+          </nav>
+
+          <div class="global-nav-actions">
+            <button type="button" class="gnav-icon-btn" id="btn-fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="gnav-icon-btn mobile-panel-toggle"
+              id="btn-panel-toggle"
+              title="Toggle engineering inspector"
+              aria-label="Toggle engineering inspector"
+              aria-expanded="true"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="15" y1="3" x2="15" y2="21" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Apple-style Frosted Parchment Sub-Nav (52px) -->
+      <div class="sub-nav">
+        <div class="sub-nav-left">
+          <h1 class="sub-nav-title" id="hdr-project-name">Project 01 — High-Performance Automotive Piston</h1>
+          <div class="sub-nav-meta">
+            <span class="meta-pill" id="hdr-rev">Rev A</span>
+            <span class="meta-pill" id="hdr-stage">Preliminary Concept CAD</span>
+            <span class="meta-status" id="hdr-valid-badge" title="OpenCASCADE B-Rep validation status">
+              <span class="status-dot"></span> Validating…
+            </span>
+          </div>
+        </div>
+
+        <div class="sub-nav-actions">
+          <button type="button" class="btn-pill-secondary" id="btn-screenshot" title="Capture PNG screenshot">
+            Capture
+          </button>
+          <button type="button" class="btn-pill-primary" id="btn-share-top" title="Copy shareable view link">
+            Share
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Gallery Workspace: Dark Tile 3D Stage + Light Parchment/White Inspector -->
+      <main class="workspace">
+        <!-- Dark Product Tile 1 (#272729) — 3D Viewport -->
+        <section class="viewport-area" id="viewport-area" aria-label="Interactive 3D piston viewport">
+          <div id="canvas-mount" class="canvas-mount"></div>
+
+          <!-- SVG/HTML Projected Verified Dimension Overlay -->
+          <svg id="dim-svg" class="dim-overlay" aria-hidden="true"></svg>
+          <div id="dim-labels" class="dim-labels" aria-hidden="true"></div>
+
+          <!-- Loading Overlay -->
+          <div id="loading-overlay" class="loading-overlay">
+            <div class="loader-card">
+              <div class="loader-ring"></div>
+              <div class="loader-title" id="loading-title">Loading FreeCAD STL Mesh…</div>
+              <div class="loader-bar-wrap">
+                <div class="loader-bar" id="loading-bar"></div>
+              </div>
+              <div class="loader-sub" id="loading-sub">Initializing WebGL &amp; metadata</div>
+            </div>
+          </div>
+
+          <!-- Error Overlay -->
+          <div id="error-overlay" class="error-overlay hidden" role="alert">
+            <div class="error-card">
+              <h2>Viewport Error</h2>
+              <p id="error-message">Unable to load the 3D CAD asset.</p>
+              <button type="button" class="btn-pill-primary" id="btn-retry-load">Retry Load</button>
+            </div>
+          </div>
+
+          <!-- Subtle Top-Left CAD Provenance Chip -->
+          <div class="hud-top-left">
+            <div class="hud-chip" id="hud-cad-source">FreeCAD 26.3.0 · OpenCASCADE · mm</div>
+            <div class="hud-chip hud-probe hidden" id="hud-probe">
+              <span class="probe-dot"></span>
+              <span id="hud-probe-text">Click surface to inspect</span>
+            </div>
+          </div>
+
+          <!-- Active Feature Banner -->
+          <div class="feature-banner hidden" id="feature-banner">
+            <div class="feature-banner-body">
+              <div class="feature-banner-kicker">Feature Zone · Single Solid STL</div>
+              <div class="feature-banner-title" id="feature-banner-title"></div>
+              <div class="feature-banner-sub" id="feature-banner-sub"></div>
+            </div>
+            <button type="button" class="btn-dark-utility" id="btn-clear-feature" aria-label="Clear highlight">
+              Clear
+            </button>
+          </div>
+
+          <!-- Floating Translucent Pill Toolbar -->
+          <div class="viewport-toolbar" role="toolbar" aria-label="Camera views and display tools">
+            <div class="tool-group">
+              <button type="button" class="tbtn active" data-view="iso" title="Isometric view">ISO</button>
+              <button type="button" class="tbtn" data-view="front" title="Front / Thrust face (+Y)">Front</button>
+              <button type="button" class="tbtn" data-view="rear" title="Rear / Anti-thrust (-Y)">Rear</button>
+              <button type="button" class="tbtn" data-view="left" title="Left / Pin bore (-X)">Left</button>
+              <button type="button" class="tbtn" data-view="right" title="Right / Pin bore (+X)">Right</button>
+              <button type="button" class="tbtn" data-view="top" title="Top / Crown deck (+Z)">Top</button>
+              <button type="button" class="tbtn" data-view="bottom" title="Bottom / Underside (-Z)">Bottom</button>
+            </div>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <div class="tool-group">
+              <button type="button" class="tbtn" id="btn-reset-cam" title="Reset camera to default isometric">Reset</button>
+              <button type="button" class="tbtn active" id="btn-toggle-dims" title="Toggle verified dimension callouts">Dims</button>
+              <button type="button" class="tbtn" id="btn-toggle-section-quick" title="Toggle section clipping">Section</button>
+              <button type="button" class="tbtn" id="btn-toggle-wire" title="Toggle subtle mesh edges">Edges</button>
+            </div>
+          </div>
+
+          <!-- Quiet Interaction Hint & Perf Stat -->
+          <div class="hud-bottom-right" id="hud-stats">
+            <span>Drag: Rotate · Wheel: Zoom · Right-Drag: Pan · Click: Inspect</span>
+            <span class="perf-tag" id="perf-tag"></span>
+          </div>
+        </section>
+
+        <!-- Light Parchment Inspector Panel (#f5f5f7) with White Utility Cards (#ffffff, 18px) -->
+        <aside class="inspector-panel" id="inspector-panel" aria-label="Engineering dashboard">
+          <nav class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="features" aria-selected="false">Features</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="section" aria-selected="false">Section</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="project" aria-selected="false">Review</button>
+          </nav>
+
+          <div class="tab-content">
+            <!-- OVERVIEW TAB -->
+            <div class="tab-pane active" id="pane-overview" role="tabpanel">
+              <div class="kpi-grid" id="kpi-grid"></div>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Measured Geometry</h3>
+                  <span class="tag tag-verified">Verified · B-Rep</span>
+                </div>
+                <table class="spec-table" id="measured-table"></table>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Design Assumptions</h3>
+                  <span class="tag tag-assumed">Preliminary</span>
+                </div>
+                <table class="spec-table" id="assumptions-table"></table>
+                <ul class="assumption-list" id="unresolved-list"></ul>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Geometry Validation</h3>
+                  <span class="tag tag-verified" id="val-summary-tag">Pending</span>
+                </div>
+                <div class="check-grid" id="validation-grid"></div>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Ring Pack Summary</h3>
+                  <span class="tag">3 Grooves</span>
+                </div>
+                <table class="spec-table ring-table" id="ring-table"></table>
+              </section>
+            </div>
+
+            <!-- FEATURES TAB -->
+            <div class="tab-pane" id="pane-features" role="tabpanel">
+              <p class="panel-note">
+                This viewer renders a single watertight STL solid exported directly from FreeCAD. Selecting a feature focuses the camera and highlights its verified spatial zone without fabricating separate sub-components.
+              </p>
+              <div class="feature-list" id="feature-list"></div>
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>FreeCAD PartDesign Tree</h3>
+                  <span class="tag" id="tree-count-tag">20 Features</span>
+                </div>
+                <ol class="tree-list" id="cad-tree-list"></ol>
+              </section>
+            </div>
+
+            <!-- SECTION & MEASURE TAB -->
+            <div class="tab-pane" id="pane-section" role="tabpanel">
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Section-Plane Clipping</h3>
+                  <span class="tag" id="section-axis-tag">Off</span>
+                </div>
+                <div class="segmented" role="group" aria-label="Section axis">
+                  <button type="button" class="seg-btn active" data-axis="off">Off</button>
+                  <button type="button" class="seg-btn" data-axis="x">X · Pin</button>
+                  <button type="button" class="seg-btn" data-axis="y">Y · Thrust</button>
+                  <button type="button" class="seg-btn" data-axis="z">Z · Height</button>
+                </div>
+                <div class="slider-block" id="section-slider-block">
+                  <div class="slider-label-row">
+                    <label for="section-slider">Cut Position (CAD mm)</label>
+                    <span class="mono-val" id="section-value">Off</span>
+                  </div>
+                  <input type="range" id="section-slider" min="-43" max="43" step="0.5" value="0" disabled />
+                  <div class="slider-actions">
+                    <button type="button" class="btn-pearl" id="btn-section-center" disabled>Center</button>
+                    <button type="button" class="btn-pearl" id="btn-section-flip" disabled>Flip Side</button>
+                    <button type="button" class="btn-pearl" id="btn-section-plane-vis" disabled>Show Plane</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Display Options</h3>
+                </div>
+                <div class="toggle-list">
+                  <label class="toggle-row">
+                    <span>Verified Dimension Callouts</span>
+                    <input type="checkbox" id="chk-dims" checked />
+                  </label>
+                  <label class="toggle-row">
+                    <span>Mesh Edge Overlay</span>
+                    <input type="checkbox" id="chk-wire" />
+                  </label>
+                  <label class="toggle-row">
+                    <span>Reference Floor Grid</span>
+                    <input type="checkbox" id="chk-grid" checked />
+                  </label>
+                  <label class="toggle-row">
+                    <span>CAD Axis Triad</span>
+                    <input type="checkbox" id="chk-axes" checked />
+                  </label>
+                </div>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Surface Probe</h3>
+                  <span class="tag">Click Model</span>
+                </div>
+                <div class="probe-card" id="probe-card">
+                  <p class="muted">Click any point on the piston mesh to inspect exact CAD coordinates (mm), radial offset, surface normal, and inferred geometric zone.</p>
+                </div>
+              </section>
+            </div>
+
+            <!-- PROJECT / SHARE / FEEDBACK TAB -->
+            <div class="tab-pane" id="pane-project" role="tabpanel">
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>About ALIEN X</h3>
+                  <span class="tag">Creator</span>
+                </div>
+                <p class="about-lead">
+                  <strong>ALIEN X</strong> — Created and developed by Akash Gupta.
+                </p>
+                <table class="spec-table">
+                  <tr><td>Brand</td><td>ALIEN X</td></tr>
+                  <tr><td>Founder &amp; Creator</td><td>Akash Gupta</td></tr>
+                  <tr><td>Design &amp; Development</td><td>Akash Gupta</td></tr>
+                  <tr><td>Copyright</td><td>© 2026 Akash Gupta</td></tr>
+                </table>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Project &amp; Revision</h3>
+                  <span class="tag tag-rev" id="rev-tag">Rev A</span>
+                </div>
+                <table class="spec-table" id="project-info-table"></table>
+                <div class="privacy-notice">
+                  Original native FreeCAD (<code>.FCStd</code>) and exchange (<code>.STEP</code>) files remain private and are not publicly downloadable from this viewer.
+                </div>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Revision History</h3>
+                </div>
+                <div id="revision-list" class="revision-list"></div>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Share Current View</h3>
+                </div>
+                <p class="muted small">
+                  Generates a link encoding the active camera angle, section cut, and highlighted feature.
+                </p>
+                <div class="share-row">
+                  <input type="text" id="share-url-input" class="input-pill mono-input" readonly aria-label="Shareable view URL" />
+                  <button type="button" class="btn-pill-primary btn-sm-pill" id="btn-copy-share">Copy</button>
+                </div>
+                <div class="share-actions">
+                  <button type="button" class="btn-pearl" id="btn-copy-whatsapp">Copy WhatsApp Message</button>
+                </div>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h3>Engineering Feedback</h3>
+                  <span class="tag">Local Storage</span>
+                </div>
+                <form id="feedback-form" class="feedback-form">
+                  <div class="form-row-2">
+                    <div class="form-field">
+                      <label for="fb-name">Reviewer Name</label>
+                      <input type="text" id="fb-name" class="input-field" placeholder="R. Sharma" required maxlength="60" />
+                    </div>
+                    <div class="form-field">
+                      <label for="fb-role">Role</label>
+                      <input type="text" id="fb-role" class="input-field" placeholder="Powertrain Eng." maxlength="60" />
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="fb-category">Category</label>
+                    <select id="fb-category" class="input-field">
+                      <option value="Design">Design</option>
+                      <option value="Manufacturing">Manufacturing</option>
+                      <option value="FEA / Thermal">FEA / Thermal</option>
+                      <option value="Question">Question</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="fb-comment">Technical Comment</label>
+                    <textarea id="fb-comment" class="input-field" rows="3" placeholder="Enter dimensional, manufacturing, or FEA feedback…" required maxlength="1000"></textarea>
+                  </div>
+                  <label class="toggle-row compact-toggle">
+                    <span>Attach current view &amp; section state</span>
+                    <input type="checkbox" id="fb-attach-view" checked />
+                  </label>
+                  <div class="form-actions">
+                    <button type="submit" class="btn-pill-primary btn-sm-pill">Submit Comment</button>
+                    <button type="button" class="btn-pearl" id="btn-export-comments">Export JSON</button>
+                  </div>
+                </form>
+                <p class="muted tiny">
+                  Comments are stored locally in this browser (no external backend or third-party upload). Export JSON to distribute review notes.
+                </p>
+                <div id="comments-list" class="comments-list"></div>
+              </section>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Subtle Minimalist Attribution Footer (Desktop & Mobile) -->
+      <footer class="site-footer" aria-label="Copyright and creator attribution">
+        <div class="footer-brand">
+          <strong class="footer-wordmark">ALIEN X</strong>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>Created and developed by Akash Gupta.</span>
+        </div>
+        <div class="footer-legal">
+          <span class="footer-credit">Designed &amp; Developed by Akash Gupta</span>
+          <span class="footer-sep footer-sep-mid" aria-hidden="true">·</span>
+          <span>Copyright &copy; 2026 Akash Gupta. All Rights Reserved.</span>
+        </div>
+      </footer>
+
+      <!-- Toast notification -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

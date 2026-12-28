@@ -1,0 +1,21 @@
+{
+  "name": "p01-automotive-piston-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D automotive engineering viewer for FreeCAD Project 01 forged aluminum piston (Three.js + STLLoader + OrbitControls + Raycaster).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.175.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.3.1"
+  }
+}
