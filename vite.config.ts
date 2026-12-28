@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/piston/',
+  base: './',
   build: {
     outDir: 'dist',
     assetsDir: 'bundle',
