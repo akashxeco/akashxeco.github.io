@@ -1,0 +1,1452 @@
+{
+  "engine": {
+    "r_m": 0.04765,
+    "L_m": 0.1556,
+    "deck_m": 0.2347,
+    "cam_z_m": 0.134
+  },
+  "total_triangles": 103788,
+  "node_count": 64,
+  "components": {
+    "EngineBlock": {
+      "name": "Engine Block",
+      "id": "AXE-01-001",
+      "revision": "RC2_Rev06",
+      "mass": "175.5 kg iron / 65.8 kg Al",
+      "function": "Deep-skirt 90\u00b0 V8 block with 8x \u00d8104.8 mm bores, raised cam Z=134 mm, 6-bolt deck studs.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontCover": {
+      "name": "Front Timing Cover",
+      "id": "AXE-01-004",
+      "revision": "Rev01",
+      "mass": "5.3 kg (Al 6061)",
+      "function": "Front timing enclosure and crank seal housing.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        0.0,
+        0.0,
+        0.19
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "DrySumpPan": {
+      "name": "Dry-Sump Oil Pan",
+      "id": "AXE-01-006",
+      "revision": "Rev01",
+      "mass": "9.0 kg (billet Al)",
+      "function": "Low-profile ribbed CNC dry-sump scavenge pan.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        0.0,
+        -0.21,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "DrySumpPump": {
+      "name": "4-Stage Dry-Sump Pump",
+      "id": "AXE-12-001",
+      "revision": "Rev01",
+      "mass": "2.2 kg (billet Al)",
+      "function": "Dailey Engineering 4-stage dry-sump pump reference.",
+      "group": "systems",
+      "moving": false,
+      "explode": [
+        -0.17,
+        -0.13,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "WaterPump": {
+      "name": "Water Pump",
+      "id": "AXE-13-001",
+      "revision": "Rev01",
+      "mass": "0.9 kg (billet Al)",
+      "function": "Primary coolant circulation pump housing.",
+      "group": "systems",
+      "moving": false,
+      "explode": [
+        0.16,
+        0.0,
+        0.13
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "IntakeManifold": {
+      "name": "Intake Manifold & A2W IC",
+      "id": "AXE-10-001",
+      "revision": "Rev02",
+      "mass": "13.9 kg (hollow Al)",
+      "function": "Hollow billet plenum with integrated air-to-water intercooler & charge tubes.",
+      "group": "systems",
+      "moving": false,
+      "explode": [
+        0.0,
+        0.28,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FuelRails": {
+      "name": "E85 Fuel Rails & Injectors",
+      "id": "AXE-14-001",
+      "revision": "Rev01",
+      "mass": "1.2 kg (anodized Al)",
+      "function": "Twin billet fuel rails and 8 high-flow E85 injectors.",
+      "group": "systems",
+      "moving": false,
+      "explode": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ExhaustHeader_Left": {
+      "name": "Exhaust Header \u2014 Left",
+      "id": "AXE-11-001",
+      "revision": "Rev01",
+      "mass": "16.2 kg (SS/Inconel)",
+      "function": "4-into-1 tubular turbo header, left bank.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        -0.19,
+        -0.03,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ExhaustHeader_Right": {
+      "name": "Exhaust Header \u2014 Right",
+      "id": "AXE-11-001",
+      "revision": "Rev01",
+      "mass": "16.8 kg (SS/Inconel)",
+      "function": "4-into-1 tubular turbo header, right bank.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        0.19,
+        -0.03,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "TimingSystem": {
+      "name": "Timing Drive (2:1)",
+      "id": "AXE-07-001",
+      "revision": "Rev01",
+      "mass": "2.4 kg (steel)",
+      "function": "24T crank / 48T cam billet sprockets and double-roller chain.",
+      "group": "systems",
+      "moving": false,
+      "explode": [
+        0.0,
+        0.0,
+        0.14
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CylinderHead_Left": {
+      "name": "Cylinder Head \u2014 Left",
+      "id": "AXE-02-001",
+      "revision": "Rev01",
+      "mass": "21.3 kg (Al env.)",
+      "function": "High-flow aluminum OHV head, 6-bolt deck.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        -0.15,
+        0.15,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ValveCover_Left": {
+      "name": "Valve Cover \u2014 Left",
+      "id": "AXE-02-004",
+      "revision": "Rev01",
+      "mass": "6.1 kg (Al)",
+      "function": "Lightened CNC valve cover with coil-pack bosses.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        -0.25,
+        0.25,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "CylinderHead_Right": {
+      "name": "Cylinder Head \u2014 Right",
+      "id": "AXE-02-002",
+      "revision": "Rev01",
+      "mass": "21.3 kg (Al env.)",
+      "function": "High-flow aluminum OHV head, 6-bolt deck.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        0.15,
+        0.15,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ValveCover_Right": {
+      "name": "Valve Cover \u2014 Right",
+      "id": "AXE-02-004",
+      "revision": "Rev01",
+      "mass": "6.1 kg (Al)",
+      "function": "Lightened CNC valve cover with coil-pack bosses.",
+      "group": "structure",
+      "moving": false,
+      "explode": [
+        0.25,
+        0.25,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Crankshaft": {
+      "name": "Crankshaft (Cross-Plane 90\u00b0)",
+      "id": "AXE-03-001",
+      "revision": "Rev01",
+      "mass": "28.7 kg (4340 steel)",
+      "function": "47.65 mm throw (95.3 mm stroke), 5 mains, 4 crankpins (0-90-270-180\u00b0 assumed).",
+      "group": "rotating",
+      "moving": true,
+      "kind": "crank",
+      "explode": [
+        0.0,
+        -0.1,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "HarmonicDamper": {
+      "name": "Harmonic Damper",
+      "id": "AXE-03-003",
+      "revision": "Rev01",
+      "mass": "7.7 kg (steel)",
+      "function": "Torsional crankshaft vibration damper (1:1 crank).",
+      "group": "rotating",
+      "moving": true,
+      "kind": "crank",
+      "explode": [
+        0.0,
+        0.0,
+        0.26
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Flywheel": {
+      "name": "Billet Flywheel",
+      "id": "AXE-03-004",
+      "revision": "Rev01",
+      "mass": "10.2 kg (steel)",
+      "function": "6-bolt billet steel flywheel (1:1 crank).",
+      "group": "rotating",
+      "moving": true,
+      "kind": "crank",
+      "explode": [
+        0.0,
+        0.0,
+        -0.19
+      ],
+      "home": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Camshaft": {
+      "name": "Central Camshaft (1:2)",
+      "id": "AXE-06-001",
+      "revision": "Rev01",
+      "mass": "6.8 kg (billet steel)",
+      "function": "Raised OHV cam at Z=134 mm, 16 phased lobes driven at 0.5\u00d7 crank speed.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "cam",
+      "explode": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.134,
+        0.0
+      ]
+    },
+    "Piston_Cyl1": {
+      "name": "Piston \u2014 Cyl 1",
+      "id": "AXE-04-001",
+      "revision": "Rev01",
+      "mass": "0.59 kg (2618 Al)",
+      "function": "Cylinder 1 \u00d8104.68 mm piston coupled to slider-crank motion.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 1,
+      "bank": -1.0,
+      "pin_phase": 0.0,
+      "cyl_y": 0.09440000000000001,
+      "explode": [
+        -0.095,
+        0.095,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.09440000000000001
+      ]
+    },
+    "WristPin_Cyl1": {
+      "name": "Wrist Pin \u2014 Cyl 1",
+      "id": "AXE-04-003",
+      "revision": "Rev01",
+      "mass": "0.18 kg (DLC steel)",
+      "function": "Floating \u00d823.55 mm pin joining Piston & ConRod 1.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 1,
+      "bank": -1.0,
+      "pin_phase": 0.0,
+      "cyl_y": 0.09440000000000001,
+      "explode": [
+        -0.125,
+        0.125,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.09440000000000001
+      ]
+    },
+    "ConRod_Cyl1": {
+      "name": "Connecting Rod \u2014 Cyl 1",
+      "id": "AXE-05-001",
+      "revision": "RC2_Rev03",
+      "mass": "0.58 kg Al / 0.91 kg Ti",
+      "function": "155.6 mm C-C, 19.6 mm wide, articulated on crankpin 1.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "conrod",
+      "cyl": 1,
+      "bank": -1.0,
+      "pin_phase": 0.0,
+      "cyl_y": 0.09440000000000001,
+      "explode": [
+        -0.055,
+        0.035,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.09440000000000001
+      ]
+    },
+    "Valve_In_Cyl1": {
+      "name": "Intake Valve (Ti) \u2014 Cyl 1",
+      "id": "AXE-06-006",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven intake valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "intake",
+      "cyl": 1,
+      "bank": -1.0,
+      "firing_deg": 0,
+      "cyl_y": 0.11240000000000001,
+      "explode": [
+        -0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.11240000000000001
+      ]
+    },
+    "Valve_Ex_Cyl1": {
+      "name": "Exhaust Valve \u2014 Cyl 1",
+      "id": "AXE-06-007",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven exhaust valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "exhaust",
+      "cyl": 1,
+      "bank": -1.0,
+      "firing_deg": 0,
+      "cyl_y": 0.07640000000000001,
+      "explode": [
+        -0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.07640000000000001
+      ]
+    },
+    "Piston_Cyl2": {
+      "name": "Piston \u2014 Cyl 2",
+      "id": "AXE-04-001",
+      "revision": "Rev01",
+      "mass": "0.59 kg (2618 Al)",
+      "function": "Cylinder 2 \u00d8104.68 mm piston coupled to slider-crank motion.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 2,
+      "bank": 1.0,
+      "pin_phase": 0.0,
+      "cyl_y": 0.11472,
+      "explode": [
+        0.095,
+        0.095,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.11472
+      ]
+    },
+    "WristPin_Cyl2": {
+      "name": "Wrist Pin \u2014 Cyl 2",
+      "id": "AXE-04-003",
+      "revision": "Rev01",
+      "mass": "0.18 kg (DLC steel)",
+      "function": "Floating \u00d823.55 mm pin joining Piston & ConRod 2.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 2,
+      "bank": 1.0,
+      "pin_phase": 0.0,
+      "cyl_y": 0.11472,
+      "explode": [
+        0.125,
+        0.125,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.11472
+      ]
+    },
+    "ConRod_Cyl2": {
+      "name": "Connecting Rod \u2014 Cyl 2",
+      "id": "AXE-05-001",
+      "revision": "RC2_Rev03",
+      "mass": "0.58 kg Al / 0.91 kg Ti",
+      "function": "155.6 mm C-C, 19.6 mm wide, articulated on crankpin 1.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "conrod",
+      "cyl": 2,
+      "bank": 1.0,
+      "pin_phase": 0.0,
+      "cyl_y": 0.11472,
+      "explode": [
+        0.055,
+        0.035,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.11472
+      ]
+    },
+    "Valve_In_Cyl2": {
+      "name": "Intake Valve (Ti) \u2014 Cyl 2",
+      "id": "AXE-06-006",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven intake valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "intake",
+      "cyl": 2,
+      "bank": 1.0,
+      "firing_deg": 270,
+      "cyl_y": 0.13272,
+      "explode": [
+        0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.13272
+      ]
+    },
+    "Valve_Ex_Cyl2": {
+      "name": "Exhaust Valve \u2014 Cyl 2",
+      "id": "AXE-06-007",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven exhaust valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "exhaust",
+      "cyl": 2,
+      "bank": 1.0,
+      "firing_deg": 270,
+      "cyl_y": 0.09672,
+      "explode": [
+        0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.09672
+      ]
+    },
+    "Piston_Cyl3": {
+      "name": "Piston \u2014 Cyl 3",
+      "id": "AXE-04-001",
+      "revision": "Rev01",
+      "mass": "0.59 kg (2618 Al)",
+      "function": "Cylinder 3 \u00d8104.68 mm piston coupled to slider-crank motion.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 3,
+      "bank": -1.0,
+      "pin_phase": 90.0,
+      "cyl_y": 0.20616000000000004,
+      "explode": [
+        -0.095,
+        0.095,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.20616000000000004
+      ]
+    },
+    "WristPin_Cyl3": {
+      "name": "Wrist Pin \u2014 Cyl 3",
+      "id": "AXE-04-003",
+      "revision": "Rev01",
+      "mass": "0.18 kg (DLC steel)",
+      "function": "Floating \u00d823.55 mm pin joining Piston & ConRod 3.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 3,
+      "bank": -1.0,
+      "pin_phase": 90.0,
+      "cyl_y": 0.20616000000000004,
+      "explode": [
+        -0.125,
+        0.125,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.20616000000000004
+      ]
+    },
+    "ConRod_Cyl3": {
+      "name": "Connecting Rod \u2014 Cyl 3",
+      "id": "AXE-05-001",
+      "revision": "RC2_Rev03",
+      "mass": "0.58 kg Al / 0.91 kg Ti",
+      "function": "155.6 mm C-C, 19.6 mm wide, articulated on crankpin 2.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "conrod",
+      "cyl": 3,
+      "bank": -1.0,
+      "pin_phase": 90.0,
+      "cyl_y": 0.20616000000000004,
+      "explode": [
+        -0.055,
+        0.035,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.20616000000000004
+      ]
+    },
+    "Valve_In_Cyl3": {
+      "name": "Intake Valve (Ti) \u2014 Cyl 3",
+      "id": "AXE-06-006",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven intake valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "intake",
+      "cyl": 3,
+      "bank": -1.0,
+      "firing_deg": 630,
+      "cyl_y": 0.22416000000000003,
+      "explode": [
+        -0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.22416000000000003
+      ]
+    },
+    "Valve_Ex_Cyl3": {
+      "name": "Exhaust Valve \u2014 Cyl 3",
+      "id": "AXE-06-007",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven exhaust valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "exhaust",
+      "cyl": 3,
+      "bank": -1.0,
+      "firing_deg": 630,
+      "cyl_y": 0.18816000000000002,
+      "explode": [
+        -0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.18816000000000002
+      ]
+    },
+    "Piston_Cyl4": {
+      "name": "Piston \u2014 Cyl 4",
+      "id": "AXE-04-001",
+      "revision": "Rev01",
+      "mass": "0.59 kg (2618 Al)",
+      "function": "Cylinder 4 \u00d8104.68 mm piston coupled to slider-crank motion.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 4,
+      "bank": 1.0,
+      "pin_phase": 90.0,
+      "cyl_y": 0.22648000000000001,
+      "explode": [
+        0.095,
+        0.095,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.22648000000000001
+      ]
+    },
+    "WristPin_Cyl4": {
+      "name": "Wrist Pin \u2014 Cyl 4",
+      "id": "AXE-04-003",
+      "revision": "Rev01",
+      "mass": "0.18 kg (DLC steel)",
+      "function": "Floating \u00d823.55 mm pin joining Piston & ConRod 4.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 4,
+      "bank": 1.0,
+      "pin_phase": 90.0,
+      "cyl_y": 0.22648000000000001,
+      "explode": [
+        0.125,
+        0.125,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.22648000000000001
+      ]
+    },
+    "ConRod_Cyl4": {
+      "name": "Connecting Rod \u2014 Cyl 4",
+      "id": "AXE-05-001",
+      "revision": "RC2_Rev03",
+      "mass": "0.58 kg Al / 0.91 kg Ti",
+      "function": "155.6 mm C-C, 19.6 mm wide, articulated on crankpin 2.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "conrod",
+      "cyl": 4,
+      "bank": 1.0,
+      "pin_phase": 90.0,
+      "cyl_y": 0.22648000000000001,
+      "explode": [
+        0.055,
+        0.035,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.22648000000000001
+      ]
+    },
+    "Valve_In_Cyl4": {
+      "name": "Intake Valve (Ti) \u2014 Cyl 4",
+      "id": "AXE-06-006",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven intake valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "intake",
+      "cyl": 4,
+      "bank": 1.0,
+      "firing_deg": 540,
+      "cyl_y": 0.24448000000000003,
+      "explode": [
+        0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.24448000000000003
+      ]
+    },
+    "Valve_Ex_Cyl4": {
+      "name": "Exhaust Valve \u2014 Cyl 4",
+      "id": "AXE-06-007",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven exhaust valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "exhaust",
+      "cyl": 4,
+      "bank": 1.0,
+      "firing_deg": 540,
+      "cyl_y": 0.20848000000000003,
+      "explode": [
+        0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.20848000000000003
+      ]
+    },
+    "Piston_Cyl5": {
+      "name": "Piston \u2014 Cyl 5",
+      "id": "AXE-04-001",
+      "revision": "Rev01",
+      "mass": "0.59 kg (2618 Al)",
+      "function": "Cylinder 5 \u00d8104.68 mm piston coupled to slider-crank motion.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 5,
+      "bank": -1.0,
+      "pin_phase": 270.0,
+      "cyl_y": 0.31792000000000004,
+      "explode": [
+        -0.095,
+        0.095,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.31792000000000004
+      ]
+    },
+    "WristPin_Cyl5": {
+      "name": "Wrist Pin \u2014 Cyl 5",
+      "id": "AXE-04-003",
+      "revision": "Rev01",
+      "mass": "0.18 kg (DLC steel)",
+      "function": "Floating \u00d823.55 mm pin joining Piston & ConRod 5.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 5,
+      "bank": -1.0,
+      "pin_phase": 270.0,
+      "cyl_y": 0.31792000000000004,
+      "explode": [
+        -0.125,
+        0.125,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.31792000000000004
+      ]
+    },
+    "ConRod_Cyl5": {
+      "name": "Connecting Rod \u2014 Cyl 5",
+      "id": "AXE-05-001",
+      "revision": "RC2_Rev03",
+      "mass": "0.58 kg Al / 0.91 kg Ti",
+      "function": "155.6 mm C-C, 19.6 mm wide, articulated on crankpin 3.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "conrod",
+      "cyl": 5,
+      "bank": -1.0,
+      "pin_phase": 270.0,
+      "cyl_y": 0.31792000000000004,
+      "explode": [
+        -0.055,
+        0.035,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.31792000000000004
+      ]
+    },
+    "Valve_In_Cyl5": {
+      "name": "Intake Valve (Ti) \u2014 Cyl 5",
+      "id": "AXE-06-006",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven intake valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "intake",
+      "cyl": 5,
+      "bank": -1.0,
+      "firing_deg": 450,
+      "cyl_y": 0.33592,
+      "explode": [
+        -0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.33592
+      ]
+    },
+    "Valve_Ex_Cyl5": {
+      "name": "Exhaust Valve \u2014 Cyl 5",
+      "id": "AXE-06-007",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven exhaust valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "exhaust",
+      "cyl": 5,
+      "bank": -1.0,
+      "firing_deg": 450,
+      "cyl_y": 0.29992,
+      "explode": [
+        -0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.29992
+      ]
+    },
+    "Piston_Cyl6": {
+      "name": "Piston \u2014 Cyl 6",
+      "id": "AXE-04-001",
+      "revision": "Rev01",
+      "mass": "0.59 kg (2618 Al)",
+      "function": "Cylinder 6 \u00d8104.68 mm piston coupled to slider-crank motion.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 6,
+      "bank": 1.0,
+      "pin_phase": 270.0,
+      "cyl_y": 0.33824000000000004,
+      "explode": [
+        0.095,
+        0.095,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.33824000000000004
+      ]
+    },
+    "WristPin_Cyl6": {
+      "name": "Wrist Pin \u2014 Cyl 6",
+      "id": "AXE-04-003",
+      "revision": "Rev01",
+      "mass": "0.18 kg (DLC steel)",
+      "function": "Floating \u00d823.55 mm pin joining Piston & ConRod 6.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 6,
+      "bank": 1.0,
+      "pin_phase": 270.0,
+      "cyl_y": 0.33824000000000004,
+      "explode": [
+        0.125,
+        0.125,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.33824000000000004
+      ]
+    },
+    "ConRod_Cyl6": {
+      "name": "Connecting Rod \u2014 Cyl 6",
+      "id": "AXE-05-001",
+      "revision": "RC2_Rev03",
+      "mass": "0.58 kg Al / 0.91 kg Ti",
+      "function": "155.6 mm C-C, 19.6 mm wide, articulated on crankpin 3.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "conrod",
+      "cyl": 6,
+      "bank": 1.0,
+      "pin_phase": 270.0,
+      "cyl_y": 0.33824000000000004,
+      "explode": [
+        0.055,
+        0.035,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.33824000000000004
+      ]
+    },
+    "Valve_In_Cyl6": {
+      "name": "Intake Valve (Ti) \u2014 Cyl 6",
+      "id": "AXE-06-006",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven intake valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "intake",
+      "cyl": 6,
+      "bank": 1.0,
+      "firing_deg": 360,
+      "cyl_y": 0.35624,
+      "explode": [
+        0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.35624
+      ]
+    },
+    "Valve_Ex_Cyl6": {
+      "name": "Exhaust Valve \u2014 Cyl 6",
+      "id": "AXE-06-007",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven exhaust valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "exhaust",
+      "cyl": 6,
+      "bank": 1.0,
+      "firing_deg": 360,
+      "cyl_y": 0.32024,
+      "explode": [
+        0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.32024
+      ]
+    },
+    "Piston_Cyl7": {
+      "name": "Piston \u2014 Cyl 7",
+      "id": "AXE-04-001",
+      "revision": "Rev01",
+      "mass": "0.59 kg (2618 Al)",
+      "function": "Cylinder 7 \u00d8104.68 mm piston coupled to slider-crank motion.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 7,
+      "bank": -1.0,
+      "pin_phase": 180.0,
+      "cyl_y": 0.42968000000000006,
+      "explode": [
+        -0.095,
+        0.095,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.42968000000000006
+      ]
+    },
+    "WristPin_Cyl7": {
+      "name": "Wrist Pin \u2014 Cyl 7",
+      "id": "AXE-04-003",
+      "revision": "Rev01",
+      "mass": "0.18 kg (DLC steel)",
+      "function": "Floating \u00d823.55 mm pin joining Piston & ConRod 7.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 7,
+      "bank": -1.0,
+      "pin_phase": 180.0,
+      "cyl_y": 0.42968000000000006,
+      "explode": [
+        -0.125,
+        0.125,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.42968000000000006
+      ]
+    },
+    "ConRod_Cyl7": {
+      "name": "Connecting Rod \u2014 Cyl 7",
+      "id": "AXE-05-001",
+      "revision": "RC2_Rev03",
+      "mass": "0.58 kg Al / 0.91 kg Ti",
+      "function": "155.6 mm C-C, 19.6 mm wide, articulated on crankpin 4.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "conrod",
+      "cyl": 7,
+      "bank": -1.0,
+      "pin_phase": 180.0,
+      "cyl_y": 0.42968000000000006,
+      "explode": [
+        -0.055,
+        0.035,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.42968000000000006
+      ]
+    },
+    "Valve_In_Cyl7": {
+      "name": "Intake Valve (Ti) \u2014 Cyl 7",
+      "id": "AXE-06-006",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven intake valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "intake",
+      "cyl": 7,
+      "bank": -1.0,
+      "firing_deg": 180,
+      "cyl_y": 0.4476800000000001,
+      "explode": [
+        -0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.4476800000000001
+      ]
+    },
+    "Valve_Ex_Cyl7": {
+      "name": "Exhaust Valve \u2014 Cyl 7",
+      "id": "AXE-06-007",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven exhaust valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "exhaust",
+      "cyl": 7,
+      "bank": -1.0,
+      "firing_deg": 180,
+      "cyl_y": 0.41168000000000005,
+      "explode": [
+        -0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.41168000000000005
+      ]
+    },
+    "Piston_Cyl8": {
+      "name": "Piston \u2014 Cyl 8",
+      "id": "AXE-04-001",
+      "revision": "Rev01",
+      "mass": "0.59 kg (2618 Al)",
+      "function": "Cylinder 8 \u00d8104.68 mm piston coupled to slider-crank motion.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 8,
+      "bank": 1.0,
+      "pin_phase": 180.0,
+      "cyl_y": 0.45000000000000007,
+      "explode": [
+        0.095,
+        0.095,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.45000000000000007
+      ]
+    },
+    "WristPin_Cyl8": {
+      "name": "Wrist Pin \u2014 Cyl 8",
+      "id": "AXE-04-003",
+      "revision": "Rev01",
+      "mass": "0.18 kg (DLC steel)",
+      "function": "Floating \u00d823.55 mm pin joining Piston & ConRod 8.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "piston",
+      "cyl": 8,
+      "bank": 1.0,
+      "pin_phase": 180.0,
+      "cyl_y": 0.45000000000000007,
+      "explode": [
+        0.125,
+        0.125,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.45000000000000007
+      ]
+    },
+    "ConRod_Cyl8": {
+      "name": "Connecting Rod \u2014 Cyl 8",
+      "id": "AXE-05-001",
+      "revision": "RC2_Rev03",
+      "mass": "0.58 kg Al / 0.91 kg Ti",
+      "function": "155.6 mm C-C, 19.6 mm wide, articulated on crankpin 4.",
+      "group": "rotating",
+      "moving": true,
+      "kind": "conrod",
+      "cyl": 8,
+      "bank": 1.0,
+      "pin_phase": 180.0,
+      "cyl_y": 0.45000000000000007,
+      "explode": [
+        0.055,
+        0.035,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.45000000000000007
+      ]
+    },
+    "Valve_In_Cyl8": {
+      "name": "Intake Valve (Ti) \u2014 Cyl 8",
+      "id": "AXE-06-006",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven intake valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "intake",
+      "cyl": 8,
+      "bank": 1.0,
+      "firing_deg": 90,
+      "cyl_y": 0.4680000000000001,
+      "explode": [
+        0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.4680000000000001
+      ]
+    },
+    "Valve_Ex_Cyl8": {
+      "name": "Exhaust Valve \u2014 Cyl 8",
+      "id": "AXE-06-007",
+      "revision": "Rev01",
+      "mass": "0.09 kg (Ti)",
+      "function": "OHV cam-driven exhaust valve (720\u00b0 cycle).",
+      "group": "valvetrain",
+      "moving": true,
+      "kind": "valve",
+      "vkind": "exhaust",
+      "cyl": 8,
+      "bank": 1.0,
+      "firing_deg": 90,
+      "cyl_y": 0.43200000000000005,
+      "explode": [
+        0.195,
+        0.195,
+        0.0
+      ],
+      "home": [
+        0.0,
+        0.0,
+        -0.43200000000000005
+      ]
+    },
+    "CompWheel_Left": {
+      "name": "76 mm Compressor Wheel \u2014 Left",
+      "id": "AXE-08-002",
+      "revision": "Rev02",
+      "mass": "0.28 kg (billet Al)",
+      "function": "Spinning billet compressor wheel (Precision 76/80 ref.).",
+      "group": "turbo",
+      "moving": true,
+      "kind": "turbo_wheel",
+      "explode": [
+        -0.23,
+        0.11,
+        0.18
+      ],
+      "home": [
+        -0.34,
+        0.198,
+        0.13
+      ]
+    },
+    "TurbWheel_Left": {
+      "name": "80 mm Turbine Wheel \u2014 Left",
+      "id": "AXE-08-002",
+      "revision": "Rev02",
+      "mass": "0.42 kg (SS/Inconel)",
+      "function": "Spinning exhaust turbine wheel coupled to turbo shaft.",
+      "group": "turbo",
+      "moving": true,
+      "kind": "turbo_wheel",
+      "explode": [
+        -0.23,
+        0.11,
+        0.06
+      ],
+      "home": [
+        -0.34,
+        0.198,
+        0.13
+      ]
+    },
+    "TurboHousing_Left": {
+      "name": "Turbo Housing \u2014 Left",
+      "id": "AXE-08-001",
+      "revision": "Rev02",
+      "mass": "12.1 kg (hollow Ti/SS)",
+      "function": "Hollow 6 mm compressor & turbine volute housing + wastegate.",
+      "group": "turbo",
+      "moving": false,
+      "explode": [
+        -0.2,
+        0.11,
+        0.12
+      ],
+      "home": [
+        -0.34,
+        0.198,
+        0.13
+      ]
+    },
+    "CompWheel_Right": {
+      "name": "76 mm Compressor Wheel \u2014 Right",
+      "id": "AXE-09-002",
+      "revision": "Rev02",
+      "mass": "0.28 kg (billet Al)",
+      "function": "Spinning billet compressor wheel (Precision 76/80 ref.).",
+      "group": "turbo",
+      "moving": true,
+      "kind": "turbo_wheel",
+      "explode": [
+        0.23,
+        0.11,
+        0.18
+      ],
+      "home": [
+        0.34,
+        0.198,
+        0.108
+      ]
+    },
+    "TurbWheel_Right": {
+      "name": "80 mm Turbine Wheel \u2014 Right",
+      "id": "AXE-09-002",
+      "revision": "Rev02",
+      "mass": "0.42 kg (SS/Inconel)",
+      "function": "Spinning exhaust turbine wheel coupled to turbo shaft.",
+      "group": "turbo",
+      "moving": true,
+      "kind": "turbo_wheel",
+      "explode": [
+        0.23,
+        0.11,
+        0.06
+      ],
+      "home": [
+        0.34,
+        0.198,
+        0.108
+      ]
+    },
+    "TurboHousing_Right": {
+      "name": "Turbo Housing \u2014 Right",
+      "id": "AXE-09-001",
+      "revision": "Rev02",
+      "mass": "12.1 kg (hollow Ti/SS)",
+      "function": "Hollow 6 mm compressor & turbine volute housing + wastegate.",
+      "group": "turbo",
+      "moving": false,
+      "explode": [
+        0.2,
+        0.11,
+        0.12
+      ],
+      "home": [
+        0.34,
+        0.198,
+        0.108
+      ]
+    }
+  }
+}

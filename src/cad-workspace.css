@@ -1,0 +1,495 @@
+/* ==========================================================================
+   Apple Design System Applied to Interactive Mechanical CAD (getdesign.md)
+   Accent: #0066cc (Action Blue) · Dark Accent: #2997ff (Sky Link Blue)
+   Light Canvas: #f5f5f7 (Parchment) · Pure White: #ffffff · Ink: #1d1d1f
+   Dark Tile: #272729 · Global Nav: #000000 · Hairline: #e0e0e0
+   Font: SF Pro / Inter — Weight ladder strictly 300 / 400 / 600 (NO 500/700!)
+   ========================================================================== */
+
+:root {
+  --primary: #0066cc;
+  --primary-focus: #0071e3;
+  --ink: #1d1d1f;
+  --ink-80: #333333;
+  --ink-48: #7a7a7a;
+  --canvas: #ffffff;
+  --parchment: #f5f5f7;
+  --pearl: #fafafc;
+  --hairline: #e0e0e0;
+  --divider-soft: rgba(0, 0, 0, 0.06);
+  --bar-bg: rgba(245, 245, 247, 0.82);
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --stage: #f5f5f7;
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --primary: #2997ff;
+  --primary-focus: #2997ff;
+  --ink: #ffffff;
+  --ink-80: #cccccc;
+  --ink-48: #999999;
+  --canvas: #272729;
+  --parchment: #252527;
+  --pearl: #2a2a2c;
+  --hairline: rgba(255, 255, 255, 0.14);
+  --divider-soft: rgba(255, 255, 255, 0.08);
+  --bar-bg: rgba(39, 39, 41, 0.82);
+  --card-bg: rgba(42, 42, 44, 0.90);
+  --stage: #272729;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--stage);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-feature-settings: "ss03";
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: var(--font-text);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+button:active { transform: scale(0.95); }
+button:focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 2px; }
+
+.workspace-app {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ---------- Apple Global Nav (44px, pure #000000) ---------- */
+.top-bar {
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: #000000;
+  color: #ffffff;
+  z-index: 30;
+  gap: 12px;
+}
+
+.top-left, .top-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wordmark {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.12px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.divider-v {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.project-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.proj-btn {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #cccccc;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.12px;
+  white-space: nowrap;
+}
+
+.proj-btn:hover { color: #ffffff; }
+.proj-btn.active { background: #0066cc; color: #ffffff; }
+
+.nav-util-btn {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: none;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.12px;
+  white-space: nowrap;
+}
+
+.nav-util-btn:hover { background: #333336; }
+
+/* ---------- Full-Screen Viewport Stage ---------- */
+.viewport-root {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: var(--stage);
+}
+
+.cad-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.cad-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--stage);
+  z-index: 40;
+  transition: opacity 0.35s ease;
+}
+
+.cad-loader.hidden { opacity: 0; pointer-events: none; }
+
+.loader-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-48);
+  letter-spacing: -0.224px;
+}
+
+.loader-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.28px;
+}
+
+/* ---------- Quiet Apple Product Stamp ---------- */
+.project-stamp {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.stamp-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: -0.12px;
+}
+
+.stamp-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.28px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.stamp-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--ink-80);
+  margin-top: 4px;
+}
+
+/* ---------- Floating Frosted Apple Drawers (18px radius) ---------- */
+.drawer {
+  position: absolute;
+  top: 16px;
+  bottom: 104px;
+  width: 286px;
+  background: var(--card-bg);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.drawer-left { left: 16px; transform: translateX(-16px); }
+.drawer-right { right: 16px; transform: translateX(16px); padding: 18px 20px; overflow-y: auto; }
+.drawer.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.drawer-right .drawer-head { padding: 0 0 12px 0; margin-bottom: 14px; }
+
+.drawer-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.374px;
+  color: var(--ink);
+}
+
+.icon-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(210, 210, 215, 0.55);
+  color: #1d1d1f;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.tree-actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tree-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0 12px;
+}
+
+.tree-group {
+  padding: 12px 18px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-48);
+  letter-spacing: -0.12px;
+}
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 18px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-80);
+  cursor: pointer;
+  letter-spacing: -0.12px;
+  transition: background 0.12s;
+}
+
+.tree-item:hover { background: var(--divider-soft); color: var(--ink); }
+.tree-item.active { color: var(--primary); font-weight: 600; background: var(--divider-soft); }
+
+.tree-eye {
+  background: transparent;
+  border: none;
+  color: var(--ink-48);
+  font-size: 11px;
+  font-weight: 400;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.tree-eye:hover { color: var(--primary); background: var(--divider-soft); }
+
+.info-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.28px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.15;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  gap: 10px;
+}
+
+.info-label { font-size: 13px; color: var(--ink-48); font-weight: 400; }
+.info-val { font-size: 13px; color: var(--ink); font-weight: 600; text-align: right; letter-spacing: -0.18px; }
+
+.info-desc {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.47;
+  letter-spacing: -0.224px;
+  color: var(--ink-80);
+}
+
+/* ---------- Apple Button Grammar ---------- */
+.primary-pill {
+  height: 32px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.16px;
+  white-space: nowrap;
+}
+
+.primary-pill:hover { opacity: 0.9; }
+
+.blue-pill-sm {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ghost-pill {
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 9999px;
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.16px;
+  white-space: nowrap;
+}
+
+.ghost-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.pearl-btn {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 11px;
+  border: 1px solid var(--hairline);
+  background: var(--pearl);
+  color: var(--ink-80);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.12px;
+  white-space: nowrap;
+}
+
+.pearl-btn:hover { color: var(--primary); border-color: var(--primary); }
+
+/* ---------- Floating Frosted Sticky Control Bar ---------- */
+.control-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bar-bg);
+  border-top: 1px solid var(--hairline);
+  z-index: 26;
+  padding: 10px 24px;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dock-camera { justify-content: space-between; }
+.cam-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.slider-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--hairline);
+}
+
+.ctl-label { font-size: 12px; font-weight: 400; color: var(--ink-48); }
+.ctl-val { font-size: 12px; font-weight: 600; color: var(--ink); min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.slider-ctl input[type="range"] {
+  width: 96px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.slider-sm input[type="range"] { width: 64px; }
+
+.stroke-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: var(--divider-soft);
+  color: var(--ink);
+  min-width: 92px;
+  text-align: center;
+}
+
+.mini-footer {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.12px;
+  color: var(--ink-48);
+}
+
+@media (max-width: 833px) {
+  .top-bar { padding: 0 12px; }
+  .divider-v { display: none; }
+  .wordmark { font-size: 12px; }
+  .proj-btn { padding: 0 9px; font-size: 11px; }
+  .nav-util-btn { padding: 0 9px; font-size: 11px; }
+  .project-stamp { top: 14px; left: 16px; }
+  .stamp-title { font-size: 28px; }
+  .stamp-sub { font-size: 14px; }
+  .drawer { width: min(290px, calc(100vw - 24px)); left: 12px; bottom: 132px; }
+  .drawer-right { left: auto; right: 12px; }
+  .slider-ctl { border-left: none; padding-left: 0; }
+  .slider-ctl input[type="range"] { width: 72px; }
+  .control-dock { padding: 10px 14px; }
+  .mini-footer { width: 100%; text-align: right; }
+}

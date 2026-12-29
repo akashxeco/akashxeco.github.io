@@ -1,590 +1,138 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Akash Gupta | Mechanical Engineering &amp; Computational Research</title>
+    <title>Akash Gupta — Interactive Mechanical CAD</title>
     <meta
       name="description"
-      content="Independent engineering research portfolio featuring Project Fury V8, a computational digital twin integrating mechanical CAD, engine dynamics, structural analysis and interactive 3D visualisation."
+      content="Interactive mechanical engineering CAD workspace featuring Project Fury V8 with real-time 720-degree slider-crank kinematics and selectable FreeCAD geometry."
     />
-    <meta name="author" content="Akash Gupta" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Akash Gupta | Mechanical Engineering &amp; Computational Research" />
-    <meta
-      property="og:description"
-      content="Project Fury V8 — An independent computational engineering research digital twin featuring parametric CAD, FEA, thermodynamics, multibody dynamics, and real-time WebGL 3D inspection."
-    />
-    <meta property="og:image" content="https://akashxeco.github.io/images/hero-poster.jpg" />
-    <meta property="og:url" content="https://akashxeco.github.io/" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <!-- Minimal Overlaid Navigation (Bugatti-Inspired) -->
-    <nav class="top-nav" aria-label="Primary navigation">
-      <a href="#hero" class="nav-wordmark">ALIEN X</a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">MENU</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#viewer">Project Fury V8</a></li>
-        <li><a href="#engineering">Engineering</a></li>
-        <li><a href="#other-projects">Other Projects</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-
-    <main>
-      <!-- SECTION 01 — HERO -->
-      <section class="hero" id="hero">
-        <img
-          src="./images/hero-poster.jpg"
-          alt="Project Fury V8 FreeCAD 3D engineering assembly render"
-          class="hero-bg"
-        />
-        <div class="hero-vignette" aria-hidden="true"></div>
-        <div class="hero-content">
-          <div class="hero-id">
-            ALIEN X ENGINEERING &nbsp;·&nbsp; PROJECT 001 &nbsp;·&nbsp; RESEARCH DIGITAL TWIN &nbsp;·&nbsp; 2027
-          </div>
-          <h1>PROJECT FURY V8</h1>
-          <div class="hero-subtitle">Engineering Research Digital Twin</div>
-          <p class="hero-desc">
-            An independent computational engineering reconstruction of a high-performance twin-turbocharged V8,
-            integrating parametric CAD, mechanical systems, structural analysis, engine dynamics and interactive
-            visualisation.
-          </p>
-          <div class="hero-actions">
-            <a href="#overview" class="btn-pill">Explore The Project</a>
-            <a href="#viewer" class="btn-pill">View 3D Engine</a>
+    <div class="workspace-app">
+      <!-- Apple Global Nav (44px, pure #000000) -->
+      <header class="top-bar" aria-label="Workspace navigation">
+        <div class="top-left">
+          <span class="wordmark">Akash Gupta</span>
+          <span class="divider-v" aria-hidden="true"></span>
+          <div class="project-switch" role="tablist" aria-label="Select CAD project">
+            <button type="button" class="proj-btn active" data-project="fury" role="tab" aria-selected="true">
+              Project Fury V8
+            </button>
+            <button type="button" class="proj-btn" data-project="piston" role="tab" aria-selected="false">
+              86 mm Piston
+            </button>
           </div>
         </div>
-      </section>
 
-      <!-- SECTION 02 — INTERACTIVE 3D ENGINE -->
-      <section class="section" id="viewer">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 02 · WebGL · Actual FreeCAD RC2 Export (2.47 MB GLB · 44 Meshes)</span>
-            <h2>Interactive 3D Engine</h2>
+        <div class="top-right">
+          <button type="button" class="nav-util-btn" id="btn-tree">Components</button>
+          <button type="button" class="nav-util-btn" id="btn-info">Info</button>
+          <button type="button" class="nav-util-btn" id="btn-theme">Dark</button>
+        </div>
+      </header>
+
+      <!-- Full-Screen 3D CAD Stage -->
+      <main class="viewport-root">
+        <div id="cad-mount" class="cad-mount" aria-label="Interactive 3D CAD viewport"></div>
+
+        <!-- Loading Overlay -->
+        <div id="cad-loader" class="cad-loader">
+          <div class="loader-label" id="loader-label">Loading FreeCAD Geometry</div>
+          <div class="loader-num" id="loader-pct">0%</div>
+        </div>
+
+        <!-- Quiet Apple Product Title Stamp -->
+        <div class="project-stamp" id="project-stamp">
+          <div class="stamp-kicker" id="stamp-kicker">ALIEN X Engineering · RC1 / RC2</div>
+          <h1 class="stamp-title" id="stamp-title">Project Fury V8</h1>
+          <div class="stamp-sub" id="stamp-sub">Engineering Research Digital Twin</div>
+        </div>
+
+        <!-- Floating Frosted Left Component Tree (18px Apple card radius) -->
+        <aside class="drawer drawer-left" id="drawer-tree" aria-label="Component tree">
+          <div class="drawer-head">
+            <span class="drawer-title">Components</span>
+            <button type="button" class="icon-close" id="close-tree" aria-label="Close component tree">×</button>
+          </div>
+          <div class="tree-actions">
+            <button type="button" class="pearl-btn" id="btn-show-all">Show All</button>
+            <button type="button" class="blue-pill-sm" id="btn-isolate">Isolate</button>
+          </div>
+          <div id="tree-list" class="tree-list"></div>
+        </aside>
+
+        <!-- Floating Frosted Right Inspector Drawer (18px Apple card radius) -->
+        <aside class="drawer drawer-right" id="drawer-info" aria-label="Component specifications">
+          <div class="drawer-head">
+            <span class="drawer-title" id="info-kicker">Specifications</span>
+            <button type="button" class="icon-close" id="close-info" aria-label="Close inspector">×</button>
+          </div>
+          <div class="info-title" id="info-name">Project Fury V8</div>
+          <div class="info-grid">
+            <div class="info-row"><span class="info-label">Component ID</span><span class="info-val" id="info-id">AXE-15-RC2</span></div>
+            <div class="info-row"><span class="info-label">Revision</span><span class="info-val" id="info-rev">RC2_Rev04</span></div>
+            <div class="info-row"><span class="info-label">Mass Reference</span><span class="info-val" id="info-mass">CAD Vol × ρ</span></div>
+            <div class="info-row"><span class="info-label">Bore × Stroke</span><span class="info-val" id="info-dims">104.8 × 95.3 mm</span></div>
+          </div>
+          <p class="info-desc" id="info-desc">
+            90° twin-turbocharged V8 digital twin. Crank r = 47.65 mm, rod L = 155.60 mm, raised cam at 134 mm (0.5× crank). Select any part directly in 3D or via the component tree.
+          </p>
+        </aside>
+
+        <!-- Apple Frosted Floating Sticky Control Bar (bottom) -->
+        <div class="control-dock" id="control-dock" aria-label="Mechanism and camera controls">
+          <div class="dock-row dock-motion" id="motion-controls">
+            <button type="button" class="primary-pill active" id="btn-play">Pause</button>
+            <button type="button" class="ghost-pill" id="btn-dir">Fwd</button>
+            <button type="button" class="ghost-pill" id="btn-xray">X-Ray</button>
+            <button type="button" class="ghost-pill" id="btn-explode">Explode</button>
+
+            <label class="slider-ctl">
+              <span class="ctl-label">Crank</span>
+              <input id="scrub-angle" type="range" min="0" max="720" step="1" value="0" />
+              <span class="ctl-val" id="val-angle">0°</span>
+            </label>
+
+            <span class="stroke-chip" id="val-stroke">Cyl 1 · PWR</span>
+
+            <label class="slider-ctl">
+              <span class="ctl-label">RPM</span>
+              <input id="scrub-rpm" type="range" min="600" max="8500" step="100" value="2400" />
+              <span class="ctl-val" id="val-rpm">2400</span>
+            </label>
+
+            <label class="slider-ctl slider-sm">
+              <span class="ctl-label">Speed</span>
+              <input id="scrub-spd" type="range" min="0.005" max="0.15" step="0.005" value="0.025" />
+              <span class="ctl-val" id="val-spd">0.025×</span>
+            </label>
           </div>
 
-          <div class="viewer-shell">
-            <div>
-              <div class="viewer-stage">
-                <div id="fury-canvas-mount" aria-label="Interactive 3D Fury V8 engine viewer"></div>
-                <div id="viewer-status" class="viewer-status">
-                  <div class="mono-cap" id="viewer-status-text">Initialising WebGL</div>
-                  <div style="font-family:var(--font-display);font-size:32px;letter-spacing:3px;color:#fff;" id="viewer-status-pct">0%</div>
-                </div>
-              </div>
-              <div class="viewer-hud-bar">
-                <div class="hud-group">
-                  <button type="button" class="btn-pill btn-pill-sm" data-view="hero">3/4 Hero</button>
-                  <button type="button" class="btn-pill btn-pill-sm" data-view="front">Front</button>
-                  <button type="button" class="btn-pill btn-pill-sm" data-view="side">Side</button>
-                  <button type="button" class="btn-pill btn-pill-sm" data-view="top">Top</button>
-                  <button type="button" class="btn-pill btn-pill-sm" data-view="rear">Rear</button>
-                </div>
-                <div class="hud-group">
-                  <button type="button" class="btn-pill btn-pill-sm" id="btn-explode">Exploded View</button>
-                  <button type="button" class="btn-pill btn-pill-sm active" id="btn-spin">Orbit On</button>
-                  <button type="button" class="btn-pill btn-pill-sm" id="btn-reset">Reset</button>
-                </div>
-              </div>
+          <div class="dock-row dock-camera">
+            <div class="cam-group">
+              <button type="button" class="pearl-btn" data-cam="hero">3/4</button>
+              <button type="button" class="pearl-btn" data-cam="front">Front</button>
+              <button type="button" class="pearl-btn" data-cam="side">Side</button>
+              <button type="button" class="pearl-btn" data-cam="top">Top</button>
+              <button type="button" class="pearl-btn" data-cam="rear">Rear</button>
+              <button type="button" class="pearl-btn" id="btn-reset">Reset</button>
             </div>
-
-            <aside class="viewer-inspector" aria-label="Component technical readout">
-              <span class="mono-cap">Component Readout</span>
-              <div class="inspector-title" id="ins-name">Full Assembly</div>
-              <div class="inspector-row">
-                <div class="mono-cap">Component ID</div>
-                <div class="val" id="ins-id">AXE-15-RC2</div>
-              </div>
-              <div class="inspector-row">
-                <div class="mono-cap">Revision</div>
-                <div class="val" id="ins-rev">RC2_Rev04 (44 Parts)</div>
-              </div>
-              <div class="inspector-row">
-                <div class="mono-cap">CAD Mass Reference</div>
-                <div class="val" id="ins-mass">Real CAD Volume × Material Density</div>
-              </div>
-              <div style="font-size:15px;line-height:1.55;color:var(--body);" id="ins-desc">
-                Click any engine component in the 3D viewport to inspect its component ID, revision, material mass,
-                and engineering notes. Rotate via drag, zoom via scroll or pinch, pan via right-drag.
-              </div>
-              <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--hairline);">
-                <a href="./dashboard.html" class="btn-pill btn-pill-sm" style="width:100%;">Open Digital Twin Dashboard</a>
-              </div>
-            </aside>
+            <div class="mini-footer">Akash Gupta · 2027</div>
           </div>
         </div>
-      </section>
+      </main>
+    </div>
 
-      <!-- SECTION 03 — PROJECT OVERVIEW -->
-      <section class="section" id="overview">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 03 · Research Programme</span>
-            <h2>Project Overview</h2>
-          </div>
-
-          <div class="overview-grid">
-            <div class="overview-cols">
-              <p class="overview-lead">
-                An independent mechanical research reconstruction examining the architecture, kinematics,
-                thermodynamics, and structural limits of a 6.6-litre twin-turbocharged 90° V8 powertrain.
-              </p>
-              <p>
-                Built natively in FreeCAD 26.3.0 with centrally controlled parametric spreadsheets and Python
-                automation, the assembly organises 18 engineering subsystems from individual PartDesign solids
-                through to a 44-part master mechanism.
-              </p>
-              <p>
-                Every kinematic and computational study runs inside an open scientific stack: closed-form finite-rod
-                slider-crank multibody dynamics in NumPy/SciPy, a zero-dimensional Wiebe E85 thermodynamic cycle,
-                a mean-value twin-turbocharger model with air-to-water intercooling, and quadratic tetrahedral
-                structural and modal analyses solved directly in Gmsh and CalculiX.
-              </p>
-              <p>
-                Every value is explicitly classified by provenance — distinguishing published reference figures,
-                calculated values, engineering estimates, and unverified proprietary assumptions.
-              </p>
-            </div>
-            <figure class="overview-image-wrap">
-              <img src="./images/internals.jpg" alt="Fury V8 internal rotating assembly showing cross-plane crankshaft, 8 connecting rods, 8 pistons and camshaft" loading="lazy" />
-              <figcaption class="mono-cap">Internal Rotating Assembly · Cross-Plane 90° Crank, 8 Rods, 8 Pistons &amp; Raised OHV Cam</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 04 — ENGINEERING SYSTEMS -->
-      <section class="section" id="engineering">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 04 · Subsystem Architecture</span>
-            <h2>Engineering Systems</h2>
-          </div>
-
-          <div class="systems-grid">
-            <article class="system-card">
-              <img src="./images/block-iso.jpg" alt="Parametric deep-skirt V8 engine block" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-01-001 · Rev05 / RC2_Rev06</span>
-                <h3>Engine Block</h3>
-                <p>Deep-skirt 90° V8 casting with eight Ø104.8 mm bores, 6-bolt/cylinder deck studs, raised cam tunnel, oil galleries, and 5 main bulkheads.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/block-section.jpg" alt="Transverse section through engine block cylinder bores and oil galleries" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-02-001 · Rev01</span>
-                <h3>Cylinder Heads</h3>
-                <p>High-flow aluminum OHV cylinder heads matched to the 6-bolt deck pattern, paired with lightened CNC valve covers and coil-near-plug bosses.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/crankshaft.jpg" alt="Cross-plane 90-degree V8 forged crankshaft" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-03-001 · Rev01</span>
-                <h3>Crankshaft</h3>
-                <p>Cross-plane 90° V8 crankshaft assumption (0-90-270-180°), 47.65 mm throw for 95.3 mm stroke, five main journals, and sculpted counterweights.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/piston.jpg" alt="Billet aluminum piston with ring grooves and valve reliefs" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-04-001 · Rev01</span>
-                <h3>Pistons</h3>
-                <p>Billet 2618 aluminum piston concept (Ø104.68 mm nominal) with combustion dish, asymmetric valve reliefs, three ring grooves, and DLC wrist pin.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/conrod.jpg" alt="Heavy-duty billet connecting rod" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-05-001 · Rev02 / RC2_Rev03</span>
-                <h3>Connecting Rods</h3>
-                <p>155.6 mm center-to-center, 19.6 mm wide for 0.72 mm side-by-side oil clearance; evaluated across 7075-T6 Al, Ti-6Al-4V, and 4340 steel.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/internals.jpg" alt="Central camshaft and rotating mechanism" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-06-001 · AXE-07-001</span>
-                <h3>Camshaft &amp; Valvetrain</h3>
-                <p>Central hydraulic roller OHV camshaft with 16 phased lobes (1-8-7-2-6-5-4-3 assumption), 2:1 timing drive, pushrods, rockers, and dual springs.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/assembly-front.jpg" alt="Front view showing twin mirror-image turbochargers" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-08/09-001 · Rev02</span>
-                <h3>Twin Turbochargers</h3>
-                <p>Mirror-image high-front Precision 76/80 reference assemblies with hollowed 6 mm volutes (12.82 kg each), 76 mm compressor wheels, and wastegates.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/assembly-top.jpg" alt="Top view showing billet intake plenum and dual charge pipes" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-10-001 · Rev02</span>
-                <h3>Intake &amp; Charge-Air</h3>
-                <p>Hollowed billet aluminum plenum (13.90 kg) with integrated air-to-water intercooler core, dual thin-wall charge tubes, and 102 mm throttle body.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/hero-poster.jpg" alt="Full engine hero view showing tubular exhaust headers" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-11-001 · Rev01</span>
-                <h3>Exhaust System</h3>
-                <p>4-into-1 tubular stainless/Inconel reference turbo headers hugging each bank flank and feeding upward into the twin turbine inlets.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/block-underside.jpg" alt="Underside showing 4 crankcase bays and pan rail flange" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-01-006 · AXE-12-001</span>
-                <h3>Lubrication &amp; Dry-Sump</h3>
-                <p>Low-profile ribbed CNC billet oil pan, 14-bolt flange interface, and side-mounted Dailey 4-stage billet dry-sump scavenge pump reference.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/block-section.jpg" alt="Cooling transfer ports and water-jacket core geometry" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-13-001 · Rev01</span>
-                <h3>Cooling System</h3>
-                <p>32 semi-closed-deck coolant transfer ports, side core plug seats, front water pump housing, and dedicated intercooler heat-rejection assumptions.</p>
-              </div>
-            </article>
-            <article class="system-card">
-              <img src="./images/assembly-exploded.jpg" alt="Full exploded assembly of the Fury V8 digital twin" loading="lazy" />
-              <div class="system-card-body">
-                <span class="mono-cap">AXE-15-RC2 · 44 Parts</span>
-                <h3>Full Engine Assembly</h3>
-                <p>Complete integrated master assembly verified in RC2 with 17/17 static pairs clear and 0 hits across a 24-angle 360° dynamic rod sweep.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 05 — COMPUTATIONAL ENGINEERING -->
-      <section class="section" id="computational">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 05 · Executed Solvers &amp; Genuine Outputs</span>
-            <h2>Computational Engineering</h2>
-          </div>
-
-          <div class="comp-grid">
-            <figure class="comp-figure">
-              <img src="./images/plot-thermo.png" alt="Cylinder pressure, P-V diagram, power and torque sweep, and twin-turbo step response" loading="lazy" />
-              <figcaption>
-                <h3>0D Wiebe E85 Cycle &amp; Mean-Value Turbo</h3>
-                <span class="mono-cap">Executed · NumPy / SciPy · Peak 197 bar · 2,156 bhp uncalibrated baseline</span>
-              </figcaption>
-            </figure>
-            <figure class="comp-figure">
-              <img src="./images/plot-mbd.png" alt="Piston displacement, velocity, OHV valve lift, and 8-cylinder torque waveform" loading="lazy" />
-              <figcaption>
-                <h3>8-Cylinder Multibody Dynamics</h3>
-                <span class="mono-cap">Executed · 4,454.5 g @ 8k rpm · 131.33 kN · 0.01% Energy Balance Delta</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="data-table-wrap">
-            <table class="eng-table">
-              <thead>
-                <tr>
-                  <th>Domain / Solver</th>
-                  <th>Status</th>
-                  <th>Key Result</th>
-                  <th>Scope / Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Connecting Rod FEA (Gmsh + CalculiX C3D10)</td>
-                  <td><span class="tag-ok">EXECUTED</span></td>
-                  <td>RC2 19.6 mm (971.1 mm²): Al 7075 @ 150°C p99 SF 0.77; Ti-6Al-4V SF 1.31; 4340 SF 1.71</td>
-                  <td>12,179 C3D10 elements; Euler buckling + Modified Goodman fatigue evaluated</td>
-                </tr>
-                <tr>
-                  <td>Piston, Crank, Block &amp; Head FEA (CalculiX C3D4)</td>
-                  <td><span class="tag-ok">EXECUTED</span></td>
-                  <td>Piston SF 2.12 (250°C); Crank p95 SF 38.0; Block web SF 7.34; Head deck SF 15.31</td>
-                  <td>Block &amp; Head solved on exact-geometry structural submodels</td>
-                </tr>
-                <tr>
-                  <td>0D Wiebe E85 Thermodynamic Cycle</td>
-                  <td><span class="tag-ok">EXECUTED</span></td>
-                  <td>Baseline 2,156 bhp (+6.15% vs 2,031 ref.); sensitivity band 2,015–2,033 bhp</td>
-                  <td>No curve-fitting; single-zone ideal gas neglects dissociation</td>
-                </tr>
-                <tr>
-                  <td>Mean-Value Twin-Turbo &amp; A2W Intercooler</td>
-                  <td><span class="tag-ok">EXECUTED</span></td>
-                  <td>144,719 rpm shaft, 30.2 psi boost, 172.5°C → 72.1°C post-IC (ε = 0.82)</td>
-                  <td>Lumped ODE replacing unavailable 3D CFD</td>
-                </tr>
-                <tr>
-                  <td>3D CFD (OpenFOAM / SU2)</td>
-                  <td><span class="tag-warn">CFD-READY ONLY</span></td>
-                  <td>Not executed — no CFD solver installed on host</td>
-                  <td>Hollow STEP fluid domains &amp; BC guide prepared for future run</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <figure class="comp-figure" style="margin-top:32px;max-width:720px;">
-            <img src="./images/fury-v8-360.gif" alt="Animated 360-degree rotation of the Fury V8 internal crankshaft, rods, pistons and camshaft" loading="lazy" />
-            <figcaption>
-              <h3>360° Internal Mechanism Animation</h3>
-              <span class="mono-cap">24 Keyframes Exported Directly from FreeCAD 26.3.0 Master Assembly</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- SECTION 06 — ENGINEERING DATA -->
-      <section class="section" id="data">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 06 · Project Reference Values (Not Factory-Certified Specs)</span>
-            <h2>Engineering Data</h2>
-          </div>
-
-          <div class="spec-grid">
-            <div class="spec-cell"><div class="spec-val">90° V8</div><div class="mono-cap">Configuration</div></div>
-            <div class="spec-cell"><div class="spec-val">~6,555 cc</div><div class="mono-cap">Ref. (6,577 cc Calc.)</div></div>
-            <div class="spec-cell"><div class="spec-val">104.8 mm</div><div class="mono-cap">Cylinder Bore</div></div>
-            <div class="spec-cell"><div class="spec-val">95.3 mm</div><div class="mono-cap">Crank Stroke</div></div>
-            <div class="spec-cell"><div class="spec-val">10 : 1</div><div class="mono-cap">Compression Ratio</div></div>
-            <div class="spec-cell"><div class="spec-val">Twin Turbo</div><div class="mono-cap">Induction (76/80 Ref.)</div></div>
-            <div class="spec-cell"><div class="spec-val">44 Parts</div><div class="mono-cap">Master CAD Assembly</div></div>
-            <div class="spec-cell"><div class="spec-val">19.6 mm</div><div class="mono-cap">Con-Rod Width</div></div>
-            <div class="spec-cell"><div class="spec-val">~545 g</div><div class="mono-cap">RC1 Rod Al (578 g RC2)</div></div>
-            <div class="spec-cell"><div class="spec-val">RC1 / RC2</div><div class="mono-cap">Research Baseline</div></div>
-          </div>
-
-          <p class="mono-cap" style="margin-top:24px;">
-            Classification: Engineering Research Digital Twin — RC1 Frozen Baseline (101.87 MB SHA-256 verified) · RC2 Non-Destructive Branch Verified.
-          </p>
-        </div>
-      </section>
-
-      <!-- SECTION 07 — VALIDATION & LIMITATIONS -->
-      <section class="section" id="validation">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 07 · Transparent Engineering Disclosure</span>
-            <h2>Validation &amp; Limitations</h2>
-          </div>
-
-          <div class="data-table-wrap">
-            <table class="eng-table">
-              <thead>
-                <tr>
-                  <th>Finding</th>
-                  <th>Baseline Status</th>
-                  <th>Technical Explanation</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Connecting-rod / block TDC interference</td>
-                  <td><span class="tag-warn">RC1: 81.43 mm³</span></td>
-                  <td>Residual corner sliver at 0° TDC in RC1 MasterAssembly_Rev03. Eliminated to 0.000 mm³ across all 24 sweep angles in RC2_Rev04 (17/17 static pairs clear).</td>
-                </tr>
-                <tr>
-                  <td>Al 7075-T6 con-rod p99 safety factor</td>
-                  <td><span class="tag-warn">MARGINAL / FAIL</span></td>
-                  <td>At the conservative 171.05 kN peak-torque load bound, RC1 gives p99 SF 0.80 (RC2 @ 150°C gives SF 0.77, Goodman FEA p95 SF 0.58). Ti-6Al-4V and 4340 steel pass both static yield and infinite-life fatigue.</td>
-                </tr>
-                <tr>
-                  <td>3D Computational Fluid Dynamics</td>
-                  <td><span class="tag-warn">NOT EXECUTED</span></td>
-                  <td>OpenFOAM / SU2 are unavailable on this Windows host. Hollow STEP fluid domains and boundary-condition documentation are prepared only.</td>
-                </tr>
-                <tr>
-                  <td>Full-body block &amp; cylinder-head FEA</td>
-                  <td><span class="tag-warn">SUBMODELED</span></td>
-                  <td>Full multi-port STEP assemblies hit duplicate coplanar facets in Gmsh; single-bulkhead and single-chamber submodels ran cleanly instead.</td>
-                </tr>
-                <tr>
-                  <td>Proprietary manufacturer specifications</td>
-                  <td><span class="tag-warn">ESTIMATED</span></td>
-                  <td>Bore spacing, deck height, crank throw phasing, cam lobes, piston ovality, and Evolution boost maps remain documented assumptions — not factory data.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 08 — OTHER PROJECTS -->
-      <section class="section" id="other-projects">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 08 · Portfolio Archive</span>
-            <h2>Other Projects</h2>
-          </div>
-
-          <div class="projects-grid">
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">CAD · WebGL · Three.js</span>
-                <h3>Automotive Piston 3D Viewer</h3>
-                <p>Interactive 3D engineering viewer for an 86 mm forged aluminum piston modeled in FreeCAD / OpenCASCADE with STL loading, raycasting, and dimension overlays.</p>
-              </div>
-              <div class="project-meta">
-                <a href="./piston.html" class="mono-cap" style="color:var(--link);">Launch Viewer →</a>
-                <a href="https://github.com/akashxeco/akashxeco.github.io" class="mono-cap" target="_blank" rel="noopener">Source</a>
-              </div>
-            </article>
-
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">Android · Kotlin · AGSL</span>
-                <h3>SequelGlass</h3>
-                <p>Native Android media tracker for movies, series, games, and books using Jetpack Compose, Haze, AGSL shaders, Room, and Jetpack Glance.</p>
-              </div>
-              <div class="project-meta">
-                <a href="https://github.com/akashxeco/SequelGlass" class="mono-cap" target="_blank" rel="noopener" style="color:var(--link);">Repository →</a>
-              </div>
-            </article>
-
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">Android · Java · Kotlin</span>
-                <h3>NewPipe Liquid Glass</h3>
-                <p>Open-source NewPipe interface redesign inspired by Apple TV+ visual restraint and human-interface clarity.</p>
-              </div>
-              <div class="project-meta">
-                <a href="https://github.com/akashxeco/newpipe-liquid-glass" class="mono-cap" target="_blank" rel="noopener" style="color:var(--link);">Repository →</a>
-              </div>
-            </article>
-
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">Flutter · Dart · SQLite</span>
-                <h3>Reminders (Today Daily)</h3>
-                <p>Flutter Cupertino reminders application featuring Riverpod state management, relational SQLite storage, and local notification scheduling.</p>
-              </div>
-              <div class="project-meta">
-                <a href="https://github.com/akashxeco/today-daily-todo" class="mono-cap" target="_blank" rel="noopener" style="color:var(--link);">Repository →</a>
-              </div>
-            </article>
-
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">Android · Kotlin</span>
-                <h3>MIT OCW Android</h3>
-                <p>Native Android client wrapping MIT OpenCourseWare with direct course downloads, fullscreen playback, and offline fallback.</p>
-              </div>
-              <div class="project-meta">
-                <a href="https://github.com/akashxeco/mit-ocw-android" class="mono-cap" target="_blank" rel="noopener" style="color:var(--link);">Repository →</a>
-              </div>
-            </article>
-
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">Android · Education</span>
-                <h3>IIT Delhi (IIT-PAL) App</h3>
-                <p>Educational Android client presenting IIT-PAL open learning resources with structured navigation and clean interface hierarchy.</p>
-              </div>
-              <div class="project-meta">
-                <a href="https://github.com/akashxeco/iit-delhi-iitpal-app" class="mono-cap" target="_blank" rel="noopener" style="color:var(--link);">Repository →</a>
-              </div>
-            </article>
-
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">Flutter · Dart · Archive</span>
-                <h3>Albion Heritage Atlas</h3>
-                <p>Cross-platform reference atlas covering traditional British history, geography, literature, and structured study paths.</p>
-              </div>
-              <div class="project-meta">
-                <a href="https://github.com/akashxeco/albion-heritage-atlas" class="mono-cap" target="_blank" rel="noopener" style="color:var(--link);">Repository →</a>
-              </div>
-            </article>
-
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">Android · Kotlin</span>
-                <h3>Apple Podcasts Android</h3>
-                <p>Unofficial Android wrapper for Apple Podcasts with background playback controls and storefront consistency.</p>
-              </div>
-              <div class="project-meta">
-                <a href="https://github.com/akashxeco/apple-podcasts-android" class="mono-cap" target="_blank" rel="noopener" style="color:var(--link);">Repository →</a>
-              </div>
-            </article>
-
-            <article class="project-row">
-              <div>
-                <span class="mono-cap">HTML · CSS · Vanilla JS</span>
-                <h3>AUREUM</h3>
-                <p>Interactive digital museum and cultural archive exploring English literature, architecture, language, art, and music.</p>
-              </div>
-              <div class="project-meta">
-                <a href="https://akashxeco-hash.github.io/" class="mono-cap" target="_blank" rel="noopener" style="color:var(--link);">Visit Site →</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 09 — ABOUT -->
-      <section class="section" id="about">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 09 · Profile</span>
-            <h2>About</h2>
-          </div>
-          <div class="about-box">
-            <h3>Akash Gupta</h3>
-            <div class="mono-cap" style="margin-bottom:24px;">Mechanical Engineering Student · Independent Engineering Research</div>
-            <p>
-              Focused on mechanical engineering, computational engineering, artificial intelligence, robotics,
-              automotive engineering, and advanced engineering systems. Every project emphasises first-principles
-              analysis, transparent verification, open-source tooling, and restrained visual presentation.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 10 — CONTACT -->
-      <section class="section" id="contact">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-cap">Section 10 · Correspondence</span>
-            <h2>Contact</h2>
-          </div>
-          <p style="max-width:560px;font-size:18px;">
-            For technical inquiries, research collaboration, or engineering portfolio correspondence:
-          </p>
-          <div class="contact-links">
-            <a href="mailto:akashxeco@gmail.com" class="btn-pill">akashxeco@gmail.com</a>
-            <a href="https://github.com/akashxeco" class="btn-pill" target="_blank" rel="noopener">GitHub / akashxeco</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Minimal Footer -->
-    <footer class="site-footer">
-      <div class="footer-name">Akash Gupta</div>
-      <div class="footer-year">2027</div>
-    </footer>
-
-    <script type="module" src="/src/portfolio.ts"></script>
+    <script type="module" src="/src/cadWorkspace.ts"></script>
   </body>
 </html>

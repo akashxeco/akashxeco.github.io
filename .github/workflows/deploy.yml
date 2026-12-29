@@ -30,15 +30,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Reassemble binary CAD & animation assets
+      - name: Reassemble binary CAD assets
         run: |
           cat public/assets/piston.stl.part* > public/assets/piston.stl
           rm -f public/assets/piston.stl.part*
-          cat public/models/fury-v8-rc2.glb.part* > public/models/fury-v8-rc2.glb
-          rm -f public/models/fury-v8-rc2.glb.part*
-          cat public/images/fury-v8-360.gif.part* > public/images/fury-v8-360.gif
-          rm -f public/images/fury-v8-360.gif.part*
-          ls -lh public/assets/piston.stl public/models/fury-v8-rc2.glb public/images/fury-v8-360.gif
+          cat public/models/fury-v8-kinematic.glb.part* > public/models/fury-v8-kinematic.glb
+          rm -f public/models/fury-v8-kinematic.glb.part*
+          ls -lh public/assets/piston.stl public/models/fury-v8-kinematic.glb
 
       - name: Build production bundle
         run: npm run build

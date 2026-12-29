@@ -11,7 +11,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        piston: resolve(__dirname, 'piston.html'),
       },
       output: {
         manualChunks: {
