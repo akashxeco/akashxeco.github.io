@@ -1,0 +1,123 @@
+{
+  "block_rc2_rev06": {
+    "component_id": "AXE-01-001",
+    "revision": "RC2_Rev06",
+    "files": {
+      "fcstd": "C:\\Users\\Akash Gupta\\.gemini\\antigravity\\scratch\\Project_Fury_V8\\_RC2_Work\\01_Engine_Block\\FuryV8_EngineBlock_RC2_Rev06.FCStd",
+      "step": "C:\\Users\\Akash Gupta\\.gemini\\antigravity\\scratch\\Project_Fury_V8\\_RC2_Work\\01_Engine_Block\\FuryV8_EngineBlock_RC2_Rev06.step"
+    },
+    "is_valid": true,
+    "solid_count": 1,
+    "volume_cm3": 24380.35,
+    "mass_cast_iron_7200_kg": 175.54,
+    "mass_aluminum_2700_kg": 65.83,
+    "note": "Surgical 5.2 mm stroker clearance relief flanking cam tunnel (Z=[100.0,105.2], |X|=[9.8,24.0]) inside all 4 bays."
+  },
+  "conrod_rc2_rev03": {
+    "component_id": "AXE-05-001",
+    "revision": "RC2_Rev03",
+    "files": {
+      "fcstd": "C:\\Users\\Akash Gupta\\.gemini\\antigravity\\scratch\\Project_Fury_V8\\_RC2_Work\\05_Connecting_Rods\\FuryV8_ConnectingRod_RC2_Rev03.FCStd",
+      "step": "C:\\Users\\Akash Gupta\\.gemini\\antigravity\\scratch\\Project_Fury_V8\\_RC2_Work\\05_Connecting_Rods\\FuryV8_ConnectingRod_RC2_Rev03.step"
+    },
+    "is_valid": true,
+    "solid_count": 1,
+    "volume_cm3": 205.61,
+    "min_shank_area_mm2": 971.1,
+    "mass_al7075_kg": 0.578,
+    "mass_ti6al4v_kg": 0.911,
+    "mass_4340_steel_kg": 1.614
+  },
+  "assembly_rc2_rev04": {
+    "fcstd": "C:\\Users\\Akash Gupta\\.gemini\\antigravity\\scratch\\Project_Fury_V8\\_RC2_Work\\15_Full_Engine_Assembly\\FuryV8_MasterAssembly_RC2_Rev04.FCStd",
+    "pairs_clear": "17/17",
+    "sweep_24angles_hits": [],
+    "pairs": [
+      {
+        "pair": "Crankshaft vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "Camshaft vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "Piston_Cyl1 vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "Piston_Cyl2 vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "ConRod_Cyl1 vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "ConRod_Cyl2 vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "ConRod_Cyl1 vs ConRod_Cyl2",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "ConRod_Cyl3 vs ConRod_Cyl4",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "ConRod_Cyl5 vs ConRod_Cyl6",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "ConRod_Cyl7 vs ConRod_Cyl8",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "DrySumpPan vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "CylinderHead_Left vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "CylinderHead_Right vs EngineBlock_Rev03",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "Turbocharger_Left vs CylinderHead_Left",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "Turbocharger_Right vs CylinderHead_Right",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "IntakeManifold_FURY vs CylinderHead_Left",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      },
+      {
+        "pair": "IntakeManifold_FURY vs CylinderHead_Right",
+        "interference_mm3": 0.0,
+        "status": "CLEAR"
+      }
+    ]
+  }
+}

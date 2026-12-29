@@ -1,0 +1,268 @@
+{
+  "component": "AXE-05-001 RC2_Rev03 (19.6 mm wide, 971.1 mm^2 min shank area)",
+  "etype": "C3D10",
+  "nodes": 21248,
+  "elements": 12179,
+  "materials": {
+    "Al_7075_T6_20C": {
+      "properties": {
+        "E_mpa": 71700.0,
+        "nu": 0.33,
+        "rho": 2.81e-09,
+        "sy": 503.0,
+        "suts": 572.0,
+        "se_ref": 159.0,
+        "temp_c": 20,
+        "note": "Room temp MMPDS ref."
+      },
+      "cases": {
+        "comp_8000rpm_131kn": {
+          "load_n": -131330.0,
+          "max_disp_mm": 0.4823,
+          "max_vm_mpa": 974.37,
+          "p99_vm_mpa": 423.87,
+          "p95_vm_mpa": 276.1,
+          "sf_yield_p95": 1.82,
+          "sf_yield_p99": 1.19
+        },
+        "comp_5200rpm_171kn": {
+          "load_n": -171050.0,
+          "max_disp_mm": 0.6282,
+          "max_vm_mpa": 1269.05,
+          "p99_vm_mpa": 552.07,
+          "p95_vm_mpa": 359.6,
+          "sf_yield_p95": 1.4,
+          "sf_yield_p99": 0.91
+        },
+        "tens_8500rpm_50kn": {
+          "load_n": 50230.0,
+          "max_disp_mm": 0.1845,
+          "max_vm_mpa": 372.67,
+          "p99_vm_mpa": 162.12,
+          "p95_vm_mpa": 105.6,
+          "sf_yield_p95": 4.76,
+          "sf_yield_p99": 3.1
+        }
+      },
+      "euler_buckling_kn": 862.0,
+      "buckling_sf_171kn": 5.04,
+      "fatigue_nominal_shank": {
+        "s_mean_mpa": -62.2,
+        "s_alt_mpa": 113.9,
+        "goodman_util": 0.717,
+        "fatigue_sf": 1.4,
+        "infinite_life_pass": true
+      },
+      "fatigue_fea_p95": {
+        "s_mean_mpa": -127.0,
+        "s_alt_mpa": 232.6,
+        "goodman_util": 1.463,
+        "fatigue_sf": 0.68,
+        "infinite_life_pass": false
+      },
+      "modal_hz": [
+        842.28,
+        2082.89,
+        3820.84,
+        4243.19,
+        7755.34,
+        9241.78
+      ]
+    },
+    "Al_7075_T6_150C": {
+      "properties": {
+        "E_mpa": 66000.0,
+        "nu": 0.33,
+        "rho": 2.81e-09,
+        "sy": 425.0,
+        "suts": 480.0,
+        "se_ref": 134.0,
+        "temp_c": 150,
+        "note": "Elevated oil temp est. (MMPDS trend)"
+      },
+      "cases": {
+        "comp_8000rpm_131kn": {
+          "load_n": -131330.0,
+          "max_disp_mm": 0.524,
+          "max_vm_mpa": 974.37,
+          "p99_vm_mpa": 423.87,
+          "p95_vm_mpa": 276.1,
+          "sf_yield_p95": 1.54,
+          "sf_yield_p99": 1.0
+        },
+        "comp_5200rpm_171kn": {
+          "load_n": -171050.0,
+          "max_disp_mm": 0.6824,
+          "max_vm_mpa": 1269.05,
+          "p99_vm_mpa": 552.07,
+          "p95_vm_mpa": 359.6,
+          "sf_yield_p95": 1.18,
+          "sf_yield_p99": 0.77
+        },
+        "tens_8500rpm_50kn": {
+          "load_n": 50230.0,
+          "max_disp_mm": 0.2004,
+          "max_vm_mpa": 372.67,
+          "p99_vm_mpa": 162.12,
+          "p95_vm_mpa": 105.6,
+          "sf_yield_p95": 4.02,
+          "sf_yield_p99": 2.62
+        }
+      },
+      "euler_buckling_kn": 793.4,
+      "buckling_sf_171kn": 4.64,
+      "fatigue_nominal_shank": {
+        "s_mean_mpa": -62.2,
+        "s_alt_mpa": 113.9,
+        "goodman_util": 0.85,
+        "fatigue_sf": 1.18,
+        "infinite_life_pass": true
+      },
+      "fatigue_fea_p95": {
+        "s_mean_mpa": -127.0,
+        "s_alt_mpa": 232.6,
+        "goodman_util": 1.736,
+        "fatigue_sf": 0.58,
+        "infinite_life_pass": false
+      },
+      "modal_hz": [
+        808.11,
+        1998.39,
+        3665.82,
+        4071.03,
+        7440.69,
+        8866.82
+      ]
+    },
+    "Ti_6Al_4V_150C": {
+      "properties": {
+        "E_mpa": 105000.0,
+        "nu": 0.34,
+        "rho": 4.43e-09,
+        "sy": 720.0,
+        "suts": 820.0,
+        "se_ref": 360.0,
+        "temp_c": 150,
+        "note": "Grade 5 elevated temp est. (Al-sized envelope = 911 g)"
+      },
+      "cases": {
+        "comp_8000rpm_131kn": {
+          "load_n": -131330.0,
+          "max_disp_mm": 0.3295,
+          "max_vm_mpa": 971.92,
+          "p99_vm_mpa": 423.31,
+          "p95_vm_mpa": 276.13,
+          "sf_yield_p95": 2.61,
+          "sf_yield_p99": 1.7
+        },
+        "comp_5200rpm_171kn": {
+          "load_n": -171050.0,
+          "max_disp_mm": 0.4292,
+          "max_vm_mpa": 1265.87,
+          "p99_vm_mpa": 551.34,
+          "p95_vm_mpa": 359.64,
+          "sf_yield_p95": 2.0,
+          "sf_yield_p99": 1.31
+        },
+        "tens_8500rpm_50kn": {
+          "load_n": 50230.0,
+          "max_disp_mm": 0.126,
+          "max_vm_mpa": 371.73,
+          "p99_vm_mpa": 161.9,
+          "p95_vm_mpa": 105.61,
+          "sf_yield_p95": 6.82,
+          "sf_yield_p99": 4.45
+        }
+      },
+      "euler_buckling_kn": 1262.3,
+      "buckling_sf_171kn": 7.38,
+      "fatigue_nominal_shank": {
+        "s_mean_mpa": -62.2,
+        "s_alt_mpa": 113.9,
+        "goodman_util": 0.316,
+        "fatigue_sf": 3.16,
+        "infinite_life_pass": true
+      },
+      "fatigue_fea_p95": {
+        "s_mean_mpa": -127.0,
+        "s_alt_mpa": 232.6,
+        "goodman_util": 0.646,
+        "fatigue_sf": 1.55,
+        "infinite_life_pass": true
+      },
+      "modal_hz": [
+        812.63,
+        2006.77,
+        3670.85,
+        4091.2,
+        7465.48,
+        8908.83
+      ]
+    },
+    "Steel_4340_150C": {
+      "properties": {
+        "E_mpa": 197000.0,
+        "nu": 0.29,
+        "rho": 7.85e-09,
+        "sy": 940.0,
+        "suts": 1080.0,
+        "se_ref": 485.0,
+        "temp_c": 150,
+        "note": "Q&T 4340 elevated temp est. (Al-sized envelope = 1,614 g!)"
+      },
+      "cases": {
+        "comp_8000rpm_131kn": {
+          "load_n": -131330.0,
+          "max_disp_mm": 0.1751,
+          "max_vm_mpa": 987.31,
+          "p99_vm_mpa": 421.98,
+          "p95_vm_mpa": 275.58,
+          "sf_yield_p95": 3.41,
+          "sf_yield_p99": 2.23
+        },
+        "comp_5200rpm_171kn": {
+          "load_n": -171050.0,
+          "max_disp_mm": 0.2281,
+          "max_vm_mpa": 1285.91,
+          "p99_vm_mpa": 549.6,
+          "p95_vm_mpa": 358.93,
+          "sf_yield_p95": 2.62,
+          "sf_yield_p99": 1.71
+        },
+        "tens_8500rpm_50kn": {
+          "load_n": 50230.0,
+          "max_disp_mm": 0.067,
+          "max_vm_mpa": 377.62,
+          "p99_vm_mpa": 161.39,
+          "p95_vm_mpa": 105.4,
+          "sf_yield_p95": 8.92,
+          "sf_yield_p99": 5.82
+        }
+      },
+      "euler_buckling_kn": 2368.3,
+      "buckling_sf_171kn": 13.85,
+      "fatigue_nominal_shank": {
+        "s_mean_mpa": -62.2,
+        "s_alt_mpa": 113.9,
+        "goodman_util": 0.235,
+        "fatigue_sf": 4.26,
+        "infinite_life_pass": true
+      },
+      "fatigue_fea_p95": {
+        "s_mean_mpa": -126.8,
+        "s_alt_mpa": 232.2,
+        "goodman_util": 0.479,
+        "fatigue_sf": 2.09,
+        "infinite_life_pass": true
+      },
+      "modal_hz": [
+        832.16,
+        2068.89,
+        3839.07,
+        4202.68,
+        7729.51,
+        9159.88
+      ]
+    }
+  }
+}
