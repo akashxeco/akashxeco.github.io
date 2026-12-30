@@ -1,109 +1,310 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Akash Gupta — Interactive Mechanical CAD</title>
+    <title>Project Fury V8 — Interactive Mechanical Engineering Environment</title>
     <meta
       name="description"
-      content="Interactive mechanical engineering CAD workspace featuring Project Fury V8 with real-time 720-degree slider-crank kinematics and selectable FreeCAD geometry."
+      content="Interactive mechanical engineering CAD workspace for Project Fury V8 featuring real FreeCAD geometry, GPU multi-plane sectioning, stencil caps, 720-degree slider-crank kinematics, 3D measurement, and real CalculiX FEA visualization."
     />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div class="workspace-app">
-      <!-- Apple Global Nav (44px, pure #000000) -->
-      <header class="top-bar" aria-label="Workspace navigation">
+      <!-- Bugatti-Precision Minimal Top Bar -->
+      <header class="top-bar" aria-label="Engineering workspace navigation">
         <div class="top-left">
-          <span class="wordmark">Akash Gupta</span>
+          <span class="wordmark">AKASH GUPTA</span>
           <span class="divider-v" aria-hidden="true"></span>
           <div class="project-switch" role="tablist" aria-label="Select CAD project">
-            <button type="button" class="proj-btn active" data-project="fury" role="tab" aria-selected="true">
-              Project Fury V8
+            <button type="button" class="nav-link proj-btn active" data-project="fury" role="tab" aria-selected="true">
+              FURY V8
             </button>
-            <button type="button" class="proj-btn" data-project="piston" role="tab" aria-selected="false">
-              86 mm Piston
+            <button type="button" class="nav-link proj-btn" data-project="piston" role="tab" aria-selected="false">
+              86 MM PISTON
             </button>
           </div>
         </div>
 
-        <div class="top-right">
-          <button type="button" class="nav-util-btn" id="btn-tree">Components</button>
-          <button type="button" class="nav-util-btn" id="btn-info">Info</button>
-          <button type="button" class="nav-util-btn" id="btn-theme">Dark</button>
-        </div>
+        <nav class="top-right" aria-label="Workspace panels">
+          <button type="button" class="nav-util-btn" data-drawer="drawer-tree" id="btn-tree">COMPONENTS</button>
+          <button type="button" class="nav-util-btn" data-drawer="drawer-section" id="btn-section">SECTION</button>
+          <button type="button" class="nav-util-btn" data-drawer="drawer-tools" id="btn-tools">TOOLS</button>
+          <button type="button" class="nav-util-btn" data-drawer="drawer-data" id="btn-data">DATA</button>
+          <button type="button" class="nav-util-btn" data-drawer="drawer-info" id="btn-info">INSPECT</button>
+          <button type="button" class="nav-util-btn" id="btn-theme" title="Switch canvas tone">LIGHT</button>
+        </nav>
       </header>
 
-      <!-- Full-Screen 3D CAD Stage -->
+      <!-- Main 80%+ Interactive 3D Engineering Viewport -->
       <main class="viewport-root">
-        <div id="cad-mount" class="cad-mount" aria-label="Interactive 3D CAD viewport"></div>
+        <div id="cad-mount" class="cad-mount" aria-label="Interactive 3D mechanical CAD viewport"></div>
+
+        <!-- 3D Projected Dimension & Measurement Overlays -->
+        <svg id="dim-overlay" class="viewport-overlay" aria-hidden="true"></svg>
+        <svg id="measure-overlay" class="viewport-overlay" aria-hidden="true"></svg>
 
         <!-- Loading Overlay -->
         <div id="cad-loader" class="cad-loader">
-          <div class="loader-label" id="loader-label">Loading FreeCAD Geometry</div>
+          <div class="loader-label" id="loader-label">LOADING FREECAD GEOMETRY</div>
           <div class="loader-num" id="loader-pct">0%</div>
         </div>
 
-        <!-- Quiet Apple Product Title Stamp -->
+        <!-- Quiet Architectural Stamp -->
         <div class="project-stamp" id="project-stamp">
-          <div class="stamp-kicker" id="stamp-kicker">ALIEN X Engineering · RC1 / RC2</div>
-          <h1 class="stamp-title" id="stamp-title">Project Fury V8</h1>
-          <div class="stamp-sub" id="stamp-sub">Engineering Research Digital Twin</div>
+          <div class="stamp-kicker" id="stamp-kicker">ALIEN X ENGINEERING · RC1 FROZEN / RC2 BRANCH</div>
+          <h1 class="stamp-title" id="stamp-title">PROJECT FURY V8</h1>
+          <div class="stamp-sub" id="stamp-sub">90° Twin-Turbocharged V8 Research Digital Twin</div>
         </div>
 
-        <!-- Floating Frosted Left Component Tree (18px Apple card radius) -->
+        <!-- Context Banner (Measure / FEA Mode) -->
+        <div class="mode-banner hidden" id="mode-banner">
+          <span id="mode-banner-text"></span>
+          <button type="button" class="pill-btn-xs" id="mode-banner-action">EXIT</button>
+        </div>
+
+        <!-- Calibrated FEA Colorbar (shown only during real CalculiX FRD view) -->
+        <div class="fea-colorbar hidden" id="fea-colorbar" aria-label="FEA contour legend">
+          <div class="cb-title" id="cb-title">VON MISES (MPa)</div>
+          <div class="cb-body">
+            <div class="cb-gradient"></div>
+            <div class="cb-labels">
+              <span id="cb-max">1520</span>
+              <span id="cb-p99">922</span>
+              <span id="cb-p95">465</span>
+              <span id="cb-min">0</span>
+            </div>
+          </div>
+          <div class="cb-meta" id="cb-meta"></div>
+        </div>
+
+        <!-- LEFT DRAWER 1: Component Tree & Subsystem Isolation -->
         <aside class="drawer drawer-left" id="drawer-tree" aria-label="Component tree">
           <div class="drawer-head">
-            <span class="drawer-title">Components</span>
-            <button type="button" class="icon-close" id="close-tree" aria-label="Close component tree">×</button>
+            <span class="drawer-title">COMPONENTS</span>
+            <button type="button" class="icon-close" data-close="drawer-tree" aria-label="Close">×</button>
           </div>
-          <div class="tree-actions">
-            <button type="button" class="pearl-btn" id="btn-show-all">Show All</button>
-            <button type="button" class="blue-pill-sm" id="btn-isolate">Isolate</button>
+          <div class="drawer-toolbar">
+            <button type="button" class="pill-btn-xs" id="btn-show-all">SHOW ALL</button>
+            <button type="button" class="pill-btn-xs" id="btn-isolate">ISOLATE</button>
+            <button type="button" class="pill-btn-xs" id="btn-hide-sel">HIDE</button>
           </div>
-          <div id="tree-list" class="tree-list"></div>
+          <div class="drawer-subhead">EXPLODE SUBSYSTEMS</div>
+          <div class="subsys-grid" id="subsys-grid">
+            <label class="chk-row"><input type="checkbox" data-subsys="structure" checked /> Structure</label>
+            <label class="chk-row"><input type="checkbox" data-subsys="rotating" checked /> Rotating</label>
+            <label class="chk-row"><input type="checkbox" data-subsys="valvetrain" checked /> Valvetrain</label>
+            <label class="chk-row"><input type="checkbox" data-subsys="turbo" checked /> Turbos</label>
+            <label class="chk-row"><input type="checkbox" data-subsys="systems" checked /> Systems</label>
+          </div>
+          <div class="tree-list" id="tree-list"></div>
         </aside>
 
-        <!-- Floating Frosted Right Inspector Drawer (18px Apple card radius) -->
-        <aside class="drawer drawer-right" id="drawer-info" aria-label="Component specifications">
+        <!-- LEFT DRAWER 2: GPU Multi-Plane Section & Cutaway System -->
+        <aside class="drawer drawer-left" id="drawer-section" aria-label="Sectioning controls">
           <div class="drawer-head">
-            <span class="drawer-title" id="info-kicker">Specifications</span>
-            <button type="button" class="icon-close" id="close-info" aria-label="Close inspector">×</button>
+            <span class="drawer-title">SECTION ANALYSIS</span>
+            <button type="button" class="icon-close" data-close="drawer-section" aria-label="Close">×</button>
           </div>
-          <div class="info-title" id="info-name">Project Fury V8</div>
-          <div class="info-grid">
-            <div class="info-row"><span class="info-label">Component ID</span><span class="info-val" id="info-id">AXE-15-RC2</span></div>
-            <div class="info-row"><span class="info-label">Revision</span><span class="info-val" id="info-rev">RC2_Rev04</span></div>
-            <div class="info-row"><span class="info-label">Mass Reference</span><span class="info-val" id="info-mass">CAD Vol × ρ</span></div>
-            <div class="info-row"><span class="info-label">Bore × Stroke</span><span class="info-val" id="info-dims">104.8 × 95.3 mm</span></div>
+          <div class="drawer-scroll">
+            <div class="drawer-subhead">PRESETS</div>
+            <div class="preset-row">
+              <button type="button" class="pill-btn-xs active" data-sec-preset="off">OFF</button>
+              <button type="button" class="pill-btn-xs" data-sec-preset="x">HALF-X</button>
+              <button type="button" class="pill-btn-xs" data-sec-preset="y">DECK-Y</button>
+              <button type="button" class="pill-btn-xs" data-sec-preset="z">HALF-Z</button>
+              <button type="button" class="pill-btn-xs" data-sec-preset="xz">TWIN-XZ</button>
+            </div>
+
+            <div class="sec-block">
+              <div class="sec-head">
+                <label class="chk-row"><input type="checkbox" id="sec-x-on" /> PLANE X (LONG.)</label>
+                <button type="button" class="link-btn" id="sec-x-flip">FLIP</button>
+              </div>
+              <div class="slider-row">
+                <input id="sec-x-val" type="range" min="-520" max="520" step="5" value="0" />
+                <span class="mono-val" id="sec-x-read">0 mm</span>
+              </div>
+            </div>
+
+            <div class="sec-block">
+              <div class="sec-head">
+                <label class="chk-row"><input type="checkbox" id="sec-y-on" /> PLANE Y (HORIZ.)</label>
+                <button type="button" class="link-btn" id="sec-y-flip">FLIP</button>
+              </div>
+              <div class="slider-row">
+                <input id="sec-y-val" type="range" min="-280" max="560" step="5" value="180" />
+                <span class="mono-val" id="sec-y-read">180 mm</span>
+              </div>
+            </div>
+
+            <div class="sec-block">
+              <div class="sec-head">
+                <label class="chk-row"><input type="checkbox" id="sec-z-on" /> PLANE Z (TRANS.)</label>
+                <button type="button" class="link-btn" id="sec-z-flip">FLIP</button>
+              </div>
+              <div class="slider-row">
+                <input id="sec-z-val" type="range" min="-920" max="260" step="5" value="-270" />
+                <span class="mono-val" id="sec-z-read">-270 mm</span>
+              </div>
+            </div>
+
+            <div class="sec-block">
+              <div class="sec-head">
+                <label class="chk-row"><input type="checkbox" id="sec-rot-on" /> ROTATED PLANE</label>
+                <button type="button" class="link-btn" id="sec-rot-flip">FLIP</button>
+              </div>
+              <div class="slider-row">
+                <span class="lbl-xs">AZ</span>
+                <input id="sec-rot-az" type="range" min="-90" max="90" step="1" value="35" />
+                <span class="mono-val" id="sec-rot-az-read">35°</span>
+              </div>
+              <div class="slider-row">
+                <span class="lbl-xs">TILT</span>
+                <input id="sec-rot-tilt" type="range" min="-90" max="90" step="1" value="0" />
+                <span class="mono-val" id="sec-rot-tilt-read">0°</span>
+              </div>
+              <div class="slider-row">
+                <span class="lbl-xs">POS</span>
+                <input id="sec-rot-off" type="range" min="-550" max="550" step="5" value="0" />
+                <span class="mono-val" id="sec-rot-off-read">0 mm</span>
+              </div>
+            </div>
+
+            <div class="sec-block">
+              <label class="chk-row"><input type="checkbox" id="sec-caps-on" checked /> GENERATED STENCIL CAPS</label>
+              <label class="chk-row"><input type="checkbox" id="sec-guide-on" checked /> SHOW CUTTING PLANE</label>
+            </div>
+
+            <p class="note-serif">
+              GPU clipping exposes real internal FreeCAD mesh walls. Generated hatch caps are stencil-buffer fills on the primary active plane, distinct from solid B-Rep faces.
+            </p>
+            <button type="button" class="pill-btn full-w" id="btn-sec-reset">RESET ALL PLANES</button>
           </div>
-          <p class="info-desc" id="info-desc">
-            90° twin-turbocharged V8 digital twin. Crank r = 47.65 mm, rod L = 155.60 mm, raised cam at 134 mm (0.5× crank). Select any part directly in 3D or via the component tree.
-          </p>
         </aside>
 
-        <!-- Apple Frosted Floating Sticky Control Bar (bottom) -->
-        <div class="control-dock" id="control-dock" aria-label="Mechanism and camera controls">
+        <!-- LEFT DRAWER 3: Visualization & Measurement Tools -->
+        <aside class="drawer drawer-left" id="drawer-tools" aria-label="Engineering visualization tools">
+          <div class="drawer-head">
+            <span class="drawer-title">TOOLS &amp; DISPLAY</span>
+            <button type="button" class="icon-close" data-close="drawer-tools" aria-label="Close">×</button>
+          </div>
+          <div class="drawer-scroll">
+            <div class="drawer-subhead">RENDER MODE</div>
+            <div class="preset-row" id="render-mode-group">
+              <button type="button" class="pill-btn-xs active" data-render="solid">SOLID</button>
+              <button type="button" class="pill-btn-xs" data-render="edges">EDGES</button>
+              <button type="button" class="pill-btn-xs" data-render="wireframe">WIRE</button>
+              <button type="button" class="pill-btn-xs" data-render="transparent">GLASS</button>
+              <button type="button" class="pill-btn-xs" data-render="xray">X-RAY</button>
+            </div>
+
+            <div class="sec-block">
+              <div class="sec-head">
+                <span class="drawer-subhead inline">EXPLODE INTENSITY</span>
+                <span class="mono-val" id="val-explode-pct">0%</span>
+              </div>
+              <input id="scrub-explode" type="range" min="0" max="100" step="1" value="0" class="full-range" />
+              <div class="preset-row mt-8">
+                <button type="button" class="pill-btn-xs" id="btn-exp-0">ASSEMBLE</button>
+                <button type="button" class="pill-btn-xs" id="btn-exp-100">FULL EXPLODE</button>
+              </div>
+            </div>
+
+            <div class="sec-block">
+              <div class="drawer-subhead">REFERENCE AIDS</div>
+              <label class="chk-row"><input type="checkbox" id="chk-axes" checked /> Coordinate Axes (X/Y/Z)</label>
+              <label class="chk-row"><input type="checkbox" id="chk-grid" checked /> Metric Ground Grid</label>
+              <label class="chk-row"><input type="checkbox" id="chk-bbox" /> Bounding Box (mm)</label>
+              <label class="chk-row"><input type="checkbox" id="chk-dims" /> Reference Dimension Pins</label>
+            </div>
+
+            <div class="sec-block">
+              <div class="sec-head">
+                <span class="drawer-subhead inline">3D MEASUREMENT</span>
+                <button type="button" class="link-btn" id="btn-meas-clear">CLEAR</button>
+              </div>
+              <button type="button" class="pill-btn full-w" id="btn-measure-toggle">START 2-POINT MEASURE</button>
+              <div id="measure-list" class="meas-list"></div>
+            </div>
+
+            <div class="sec-block">
+              <div class="drawer-subhead">KEYBOARD</div>
+              <div class="kbd-grid">
+                <span>SPACE</span><span>Play / Pause</span>
+                <span>← / →</span><span>Step ±1° (Shift ±15°)</span>
+                <span>S / X / E</span><span>Section / X-Ray / Explode</span>
+                <span>M / A / R</span><span>Measure / Axes / Reset</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT DRAWER 1: Component Inspector -->
+        <aside class="drawer drawer-right" id="drawer-info" aria-label="Component inspector">
+          <div class="drawer-head">
+            <span class="drawer-title">INSPECT</span>
+            <button type="button" class="icon-close" data-close="drawer-info" aria-label="Close">×</button>
+          </div>
+          <div class="drawer-scroll">
+            <div class="info-kicker" id="info-kicker">ASSEMBLY REFERENCE</div>
+            <div class="info-title" id="info-name">Project Fury V8</div>
+            <div class="info-grid">
+              <div class="info-row"><span class="info-label">ID</span><span class="info-val" id="info-id">AXE-15-RC2</span></div>
+              <div class="info-row"><span class="info-label">REVISION</span><span class="info-val" id="info-rev">RC2_Rev04</span></div>
+              <div class="info-row"><span class="info-label">STATUS</span><span class="info-val" id="info-motion">64 PARTS / 103,788 TRIS</span></div>
+              <div class="info-row"><span class="info-label">MASS REF.</span><span class="info-val" id="info-mass">CAD Vol × ρ</span></div>
+              <div class="info-row"><span class="info-label">BBOX (MM)</span><span class="info-val" id="info-bbox">—</span></div>
+              <div class="info-row"><span class="info-label">RELATION</span><span class="info-val" id="info-rel">90° V8 Master</span></div>
+            </div>
+            <p class="note-serif mt-12" id="info-desc">
+              Click any component in the 3D viewport or component tree to highlight, measure, isolate, or inspect its documented parameters and FreeCAD revision.
+            </p>
+            <div class="sec-block mt-12">
+              <div class="drawer-subhead">LAST SURFACE PICK (MM)</div>
+              <div class="mono-block" id="info-pick">Click a surface to inspect point &amp; normal.</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT DRAWER 2: Engineering Data, Real CalculiX FEA 3D & Honest Audit -->
+        <aside class="drawer drawer-right drawer-wide" id="drawer-data" aria-label="Engineering data and FEA">
+          <div class="drawer-head">
+            <span class="drawer-title">ENGINEERING DATA</span>
+            <button type="button" class="icon-close" data-close="drawer-data" aria-label="Close">×</button>
+          </div>
+          <div class="tab-strip" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="kin">KINEMATICS</button>
+            <button type="button" class="tab-btn" data-tab="thermo">THERMO</button>
+            <button type="button" class="tab-btn" data-tab="fea">FEA 3D</button>
+            <button type="button" class="tab-btn" data-tab="audit">AUDIT</button>
+          </div>
+          <div class="drawer-scroll" id="data-content"></div>
+        </aside>
+
+        <!-- Slim Bugatti-Precision Bottom Control Dock -->
+        <footer class="control-dock" id="control-dock" aria-label="Mechanism and camera controls">
           <div class="dock-row dock-motion" id="motion-controls">
-            <button type="button" class="primary-pill active" id="btn-play">Pause</button>
-            <button type="button" class="ghost-pill" id="btn-dir">Fwd</button>
-            <button type="button" class="ghost-pill" id="btn-xray">X-Ray</button>
-            <button type="button" class="ghost-pill" id="btn-explode">Explode</button>
+            <button type="button" class="pill-btn active" id="btn-play">PAUSE</button>
+            <button type="button" class="pill-btn-xs" id="btn-dir">FWD</button>
+            <button type="button" class="pill-btn-xs" id="btn-step-m15">-15°</button>
+            <button type="button" class="pill-btn-xs" id="btn-step-m1">-1°</button>
+            <button type="button" class="pill-btn-xs" id="btn-step-p1">+1°</button>
+            <button type="button" class="pill-btn-xs" id="btn-step-p15">+15°</button>
 
             <label class="slider-ctl">
-              <span class="ctl-label">Crank</span>
+              <span class="ctl-label">θ</span>
               <input id="scrub-angle" type="range" min="0" max="720" step="1" value="0" />
               <span class="ctl-val" id="val-angle">0°</span>
             </label>
-
-            <span class="stroke-chip" id="val-stroke">Cyl 1 · PWR</span>
 
             <label class="slider-ctl">
               <span class="ctl-label">RPM</span>
@@ -112,24 +313,35 @@
             </label>
 
             <label class="slider-ctl slider-sm">
-              <span class="ctl-label">Speed</span>
-              <input id="scrub-spd" type="range" min="0.005" max="0.15" step="0.005" value="0.025" />
-              <span class="ctl-val" id="val-spd">0.025×</span>
+              <span class="ctl-label">SPD</span>
+              <input id="scrub-spd" type="range" min="0.002" max="0.12" step="0.002" value="0.020" />
+              <span class="ctl-val" id="val-spd">0.020×</span>
             </label>
+
+            <!-- Live 8-Cylinder 4-Stroke Phase Strip -->
+            <div class="cyl-strip" id="cyl-strip" aria-label="Eight-cylinder four-stroke phase status"></div>
           </div>
 
           <div class="dock-row dock-camera">
             <div class="cam-group">
-              <button type="button" class="pearl-btn" data-cam="hero">3/4</button>
-              <button type="button" class="pearl-btn" data-cam="front">Front</button>
-              <button type="button" class="pearl-btn" data-cam="side">Side</button>
-              <button type="button" class="pearl-btn" data-cam="top">Top</button>
-              <button type="button" class="pearl-btn" data-cam="rear">Rear</button>
-              <button type="button" class="pearl-btn" id="btn-reset">Reset</button>
+              <button type="button" class="cam-btn" data-cam="iso">ISO</button>
+              <button type="button" class="cam-btn" data-cam="front">FRONT</button>
+              <button type="button" class="cam-btn" data-cam="rear">REAR</button>
+              <button type="button" class="cam-btn" data-cam="left">LEFT</button>
+              <button type="button" class="cam-btn" data-cam="right">RIGHT</button>
+              <button type="button" class="cam-btn" data-cam="top">TOP</button>
+              <button type="button" class="cam-btn" data-cam="bottom">BOT</button>
+              <button type="button" class="cam-btn" id="btn-reset">RESET</button>
             </div>
-            <div class="mini-footer">Akash Gupta · 2027</div>
+            <div class="quick-group">
+              <button type="button" class="cam-btn" id="q-xray">X-RAY</button>
+              <button type="button" class="cam-btn" id="q-explode">EXPLODE</button>
+              <button type="button" class="cam-btn" id="q-measure">MEASURE</button>
+              <button type="button" class="cam-btn" id="q-fea">FEA 3D</button>
+            </div>
+            <div class="mini-footer">AKASH GUPTA · 2027</div>
           </div>
-        </div>
+        </footer>
       </main>
     </div>
 

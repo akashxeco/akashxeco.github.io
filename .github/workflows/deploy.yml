@@ -36,7 +36,9 @@ jobs:
           rm -f public/assets/piston.stl.part*
           cat public/models/fury-v8-kinematic.glb.part* > public/models/fury-v8-kinematic.glb
           rm -f public/models/fury-v8-kinematic.glb.part*
-          ls -lh public/assets/piston.stl public/models/fury-v8-kinematic.glb
+          cat public/models/fury-v8-fea-pack.bin.part* > public/models/fury-v8-fea-pack.bin
+          rm -f public/models/fury-v8-fea-pack.bin.part*
+          ls -lh public/assets/piston.stl public/models/fury-v8-kinematic.glb public/models/fury-v8-fea-pack.bin
 
       - name: Build production bundle
         run: npm run build
