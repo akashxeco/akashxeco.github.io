@@ -314,9 +314,15 @@ class CADWorkspace {
     loader.load(
       './models/fury-v8-kinematic.glb',
       (gltf) => {
-        gltf.scene.traverse((obj) => {
-          if ((obj as THREE.Mesh).isMesh) {
-            const m = obj as THREE.Mesh;
+        try {
+          // Collect meshes FIRST so attachStencilPass() never mutates children during traverse()!
+          const found: THREE.Mesh[] = [];
+          gltf.scene.traverse((obj) => {
+            if ((obj as THREE.Mesh).isMesh && !obj.userData.isStencil && !obj.userData.isEdge) {
+              found.push(obj as THREE.Mesh);
+            }
+          });
+          for (const m of found) {
             if (m.material instanceof THREE.MeshStandardMaterial) {
               const c = m.material.clone();
               c.envMapIntensity = 1.18;
@@ -327,21 +333,28 @@ class CADWorkspace {
             this.meshes.set(m.name, m);
             this.attachStencilPass(m);
           }
-        });
-        this.furyRoot.add(gltf.scene);
-        this.buildTree();
-        this.applyKinematics(0);
-        this.updateSectionPlanes();
-        this.updateHUD(true);
-        this.setView('iso', true);
-        this.setLoader(false, '', 100);
+          this.furyRoot.add(gltf.scene);
+          this.buildTree();
+          this.applyKinematics(0);
+          this.updateSectionPlanes();
+          this.updateHUD(true);
+          this.setView('iso', true);
+          this.setLoader(false, '', 100);
+        } catch (err) {
+          console.error('Fury V8 scene setup error:', err);
+          const msg = err instanceof Error ? err.message : 'SETUP ERROR';
+          this.setLoader(true, `CAD INIT ERROR: ${msg.slice(0, 48).toUpperCase()}`, 0);
+        }
       },
       (evt) => {
         if (evt.total > 0) {
           this.setLoader(true, 'STREAMING KINEMATIC CAD GLB', Math.min(98, Math.round((evt.loaded / evt.total) * 88) + 10));
         }
       },
-      () => this.setLoader(true, 'GLB LOAD FAILED', 0),
+      (err) => {
+        console.error('GLB load error:', err);
+        this.setLoader(true, 'GLB LOAD FAILED', 0);
+      },
     );
   }
 
